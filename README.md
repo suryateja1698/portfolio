@@ -28,6 +28,10 @@ A developer-focused portfolio for **M Surya Teja** (Senior Backend Engineer | Go
   - Complete resume bullet points preserved under each project.
 - **Bottom Contact Section**:
   - Dedicated connection cards with copy-to-clipboard functionality and links.
+- **Theme Switcher**:
+  - **🟢 Terminal Emerald**: Deep charcoal with neon green accents and glowing terminal cursor.
+  - **⚪ Minimal Obsidian**: High-contrast, sleek monochrome black-and-white engineer aesthetic.
+  - Automatically saved to `localStorage`.
 - **Print / PDF Export**:
   - One-click print styling (`@media print`) formatted as a clean resume document.
 

@@ -20,11 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     0. Multi-Theme Switching (Emerald, Cyan, Amber, Obsidian, Light)
+     0. Theme Switching (Terminal Emerald & Minimal Obsidian)
      ========================================================================== */
   const themeSelect = document.getElementById('themeSelect');
   const themeQuickButtons = Array.from(document.querySelectorAll('.theme-quick-btn'));
-  const savedTheme = localStorage.getItem('surya_portfolio_theme') || 'emerald';
+  const validThemes = ['emerald', 'obsidian'];
+  let savedTheme = localStorage.getItem('surya_portfolio_theme') || 'emerald';
+  if (!validThemes.includes(savedTheme)) {
+    savedTheme = 'emerald';
+  }
 
   function applyTheme(themeName) {
     document.documentElement.setAttribute('data-theme', themeName);
