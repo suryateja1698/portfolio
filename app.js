@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleAllBtn = document.getElementById('toggleAllTabsBtn');
   const toggleAllLabel = document.getElementById('toggleAllTabsLabel');
   const toast = document.getElementById('toastNotification');
-  const printBtn = document.getElementById('printBtn');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const currentYearSpan = document.getElementById('currentYear');
 
@@ -169,19 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     3. Print & Back to Top Actions
+     3. Back to Top Action
      ========================================================================== */
-  if (printBtn) {
-    printBtn.addEventListener('click', () => {
-      // Ensure all tabs are expanded when user triggers print
-      projectCards.forEach(card => {
-        card.classList.add('is-open');
-        card.querySelector('.project-tab-header').setAttribute('aria-expanded', 'true');
-      });
-      window.print();
-    });
-  }
-
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
