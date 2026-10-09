@@ -20,11 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     0. Theme Switching (Terminal Emerald & Minimal Obsidian)
+     0. Theme Switching
      ========================================================================== */
   const themeSelect = document.getElementById('themeSelect');
-  const themeQuickButtons = Array.from(document.querySelectorAll('.theme-quick-btn'));
-  const validThemes = ['emerald', 'obsidian'];
+  const validThemes = ['emerald', 'obsidian', 'coffee'];
   let savedTheme = localStorage.getItem('surya_portfolio_theme') || 'emerald';
   if (!validThemes.includes(savedTheme)) {
     savedTheme = 'emerald';
@@ -35,16 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (themeSelect) {
       themeSelect.value = themeName;
     }
-
-    // Update active state on quick buttons
-    themeQuickButtons.forEach(btn => {
-      if (btn.getAttribute('data-set-theme') === themeName) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-
     localStorage.setItem('surya_portfolio_theme', themeName);
   }
 
@@ -59,15 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast(`Theme: ${selectedOptionText}`);
     });
   }
-
-  // Quick theme buttons click
-  themeQuickButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetTheme = btn.getAttribute('data-set-theme');
-      applyTheme(targetTheme);
-      showToast(`Theme: ${btn.textContent.trim()}`);
-    });
-  });
 
   /* ==========================================================================
      1. Accordion Controls: Individual & Global Toggle

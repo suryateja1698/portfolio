@@ -86,6 +86,393 @@
   --tab-header-active: linear-gradient(90deg, rgba(32, 32, 32, 0.9) 0%, rgba(20, 20, 20, 0.95) 100%);
 }
 
+/* Theme 3: Café Latte (Strict Two-Tone: Warm White + Coffee Brown) */
+[data-theme="coffee"] {
+  color-scheme: light;
+  --bg-deep: #FFFDF8;
+  --bg-surface: #FFFDF8;
+  --bg-card: #FFFDF8;
+  --bg-card-hover: #FFFDF8;
+  --bg-chip: rgba(111, 78, 55, 0.08);
+  --bg-chip-hover: rgba(111, 78, 55, 0.15);
+
+  --border-subtle: rgba(111, 78, 55, 0.15);
+  --border-card: rgba(111, 78, 55, 0.2);
+  --border-accent: rgba(111, 78, 55, 0.4);
+
+  --accent-green: #6F4E37;
+  --accent-green-rgb: 111, 78, 55;
+  --accent-cyan: #6F4E37;
+  --accent-cyan-rgb: 111, 78, 55;
+  --accent-emerald: #6F4E37;
+  --accent-amber: #6F4E37;
+
+  --text-main: #3C2415;
+  --text-secondary: #6F4E37;
+  --text-muted: #6F4E37;
+  --text-dim: #8B6E53;
+
+  --glow-primary: transparent;
+  --glow-secondary: transparent;
+  --grid-line: rgba(111, 78, 55, 0.04);
+  --card-gradient: linear-gradient(180deg, #FFFDF8 0%, #FFFDF8 100%);
+  --tab-header-gradient: linear-gradient(90deg, #FFFDF8 0%, #FFFDF8 100%);
+  --tab-header-active: linear-gradient(90deg, #FFFDF8 0%, #FFFDF8 100%);
+}
+
+/* ---- Coffee theme: override ALL hardcoded rgba(0,255,157,...) & other non-variable colors ---- */
+
+/* Window traffic light dots → all coffee brown */
+[data-theme="coffee"] .dot.red,
+[data-theme="coffee"] .dot.yellow,
+[data-theme="coffee"] .dot.green {
+  background-color: #6F4E37;
+}
+
+/* Status badge (Available for Remote Roles) */
+[data-theme="coffee"] .status-badge {
+  background: rgba(111, 78, 55, 0.08);
+  border: 1px solid rgba(111, 78, 55, 0.25);
+}
+
+/* Button hover glow */
+[data-theme="coffee"] .btn-terminal:hover {
+  box-shadow: none;
+}
+
+/* Hero prompt text glow */
+[data-theme="coffee"] .hero-prompt-line .hero-command {
+  text-shadow: none;
+}
+
+/* Contact chips */
+[data-theme="coffee"] .contact-chip {
+  background: rgba(111, 78, 55, 0.05);
+  border: 1px solid rgba(111, 78, 55, 0.2);
+}
+[data-theme="coffee"] .contact-chip:hover {
+  border-color: rgba(111, 78, 55, 0.35);
+}
+
+/* Skill chip / tag pills */
+[data-theme="coffee"] .skill-chip,
+[data-theme="coffee"] .tech-tag {
+  background: rgba(111, 78, 55, 0.1);
+  border: 1px solid rgba(111, 78, 55, 0.25);
+  color: #3C2415;
+  box-shadow: none;
+}
+[data-theme="coffee"] .skill-chip:hover,
+[data-theme="coffee"] .tech-tag:hover {
+  background: rgba(111, 78, 55, 0.18);
+  border-color: rgba(111, 78, 55, 0.35);
+}
+
+/* Section terminal bar */
+[data-theme="coffee"] .section-terminal-bar {
+  background: rgba(111, 78, 55, 0.04);
+  border-bottom: 1px solid rgba(111, 78, 55, 0.12);
+}
+
+/* Project tab card borders & hover */
+[data-theme="coffee"] .project-tab-card {
+  border-color: rgba(111, 78, 55, 0.15);
+}
+[data-theme="coffee"] .project-tab-card:hover {
+  border-color: rgba(111, 78, 55, 0.3);
+  box-shadow: none;
+}
+[data-theme="coffee"] .project-tab-card.is-open {
+  border-color: rgba(111, 78, 55, 0.3);
+}
+
+/* Project detail backgrounds */
+[data-theme="coffee"] .project-tab-detail-item {
+  background: rgba(111, 78, 55, 0.04);
+  border: 1px solid rgba(111, 78, 55, 0.1);
+}
+
+/* Project responsibility list markers */
+[data-theme="coffee"] .project-key-responsibilities li::before {
+  color: #6F4E37;
+}
+
+/* Education chip override */
+[data-theme="coffee"] .edu-chip {
+  background: rgba(111, 78, 55, 0.08);
+  border: 1px solid rgba(111, 78, 55, 0.2);
+  color: #3C2415;
+}
+
+/* Timeline markers */
+[data-theme="coffee"] .timeline-marker {
+  background: rgba(111, 78, 55, 0.1);
+  border-color: rgba(111, 78, 55, 0.3);
+}
+
+/* Toggle all button */
+[data-theme="coffee"] .toggle-all-btn {
+  background: rgba(111, 78, 55, 0.08);
+  border: 1px solid rgba(111, 78, 55, 0.2);
+}
+[data-theme="coffee"] .toggle-all-btn:hover {
+  background: rgba(111, 78, 55, 0.15);
+  border-color: rgba(111, 78, 55, 0.3);
+}
+
+/* Content section cards */
+[data-theme="coffee"] .content-section {
+  background: #FFFDF8;
+  border: 1px solid rgba(111, 78, 55, 0.12);
+}
+
+/* Theme quick bar */
+[data-theme="coffee"] .theme-quick-btn {
+  border-color: rgba(111, 78, 55, 0.15);
+  color: #6F4E37;
+}
+[data-theme="coffee"] .theme-quick-btn:hover {
+  border-color: rgba(111, 78, 55, 0.35);
+  background: rgba(111, 78, 55, 0.06);
+}
+[data-theme="coffee"] .theme-quick-btn.active {
+  border-color: rgba(111, 78, 55, 0.5);
+  background: rgba(111, 78, 55, 0.1);
+}
+
+/* Nav bar / header */
+[data-theme="coffee"] .nav-bar {
+  background: rgba(255, 253, 248, 0.95);
+  border-bottom: 1px solid rgba(111, 78, 55, 0.12);
+}
+
+/* Footer */
+[data-theme="coffee"] .footer-section {
+  background: #FFFDF8;
+  border-top: 1px solid rgba(111, 78, 55, 0.12);
+}
+
+/* Toast notification */
+[data-theme="coffee"] .toast-notification {
+  background: #3C2415;
+  color: #FFFDF8;
+}
+
+/* Scrollbar */
+[data-theme="coffee"] ::-webkit-scrollbar-thumb {
+  background: rgba(111, 78, 55, 0.2);
+}
+
+/* Theme dropdown */
+[data-theme="coffee"] .theme-select-dropdown {
+  background: #FFFDF8;
+  border-color: rgba(111, 78, 55, 0.2);
+  color: #3C2415;
+}
+
+/* Terminal card (About section container) — kill the dark gradient */
+[data-theme="coffee"] .terminal-card {
+  background: #FFFDF8;
+  box-shadow: 0 2px 8px rgba(111, 78, 55, 0.08);
+}
+
+/* .card base */
+[data-theme="coffee"] .card {
+  background: #FFFDF8;
+  border-color: rgba(111, 78, 55, 0.15);
+}
+
+/* About text — hardcoded #cbd5e1 */
+[data-theme="coffee"] .about-text {
+  color: #3C2415;
+}
+
+/* Stat chips (6+ Years Experience, Golang Core Focus, etc.) */
+[data-theme="coffee"] .stat-chip {
+  background: rgba(111, 78, 55, 0.06);
+  border: 1px solid rgba(111, 78, 55, 0.2);
+  color: #6F4E37;
+}
+
+/* Skill category cards */
+[data-theme="coffee"] .skill-category-card {
+  background: #FFFDF8;
+  border-color: rgba(111, 78, 55, 0.15);
+}
+[data-theme="coffee"] .skill-category-card:hover {
+  border-color: rgba(111, 78, 55, 0.3);
+}
+
+/* Skill pills highlight */
+[data-theme="coffee"] .skill-pill {
+  background: rgba(111, 78, 55, 0.06);
+  border-color: rgba(111, 78, 55, 0.2);
+  color: #3C2415;
+}
+[data-theme="coffee"] .skill-pill:hover {
+  background: rgba(111, 78, 55, 0.14);
+  border-color: rgba(111, 78, 55, 0.35);
+  box-shadow: none;
+}
+[data-theme="coffee"] .skill-pill.highlight-pill {
+  background: rgba(111, 78, 55, 0.1);
+  border-color: rgba(111, 78, 55, 0.3);
+  color: #3C2415;
+}
+[data-theme="coffee"] .skill-pill.highlight-pill:hover {
+  background: rgba(111, 78, 55, 0.18);
+  border-color: rgba(111, 78, 55, 0.4);
+  box-shadow: none;
+}
+
+/* Experience & Education mini-cards */
+[data-theme="coffee"] .mini-card-header {
+  color: #6F4E37;
+}
+
+/* Badge tag (Current, Remote) */
+[data-theme="coffee"] .badge-tag {
+  background: rgba(111, 78, 55, 0.12);
+  color: #6F4E37;
+}
+
+/* Meta tag (Remote, etc.) */
+[data-theme="coffee"] .meta-tag {
+  background: rgba(111, 78, 55, 0.08);
+  color: #6F4E37;
+}
+
+/* Timeline dot active — remove glow */
+[data-theme="coffee"] .timeline-dot-active {
+  box-shadow: none;
+}
+
+/* Project tab header — kill dark gradients */
+[data-theme="coffee"] .project-tab-header {
+  background: #FFFDF8;
+  border-bottom: 1px solid transparent;
+}
+[data-theme="coffee"] .project-tab-card.is-open .project-tab-header {
+  background: #FFFDF8;
+}
+[data-theme="coffee"] .project-tab-header:hover {
+  background: #FFFDF8;
+}
+
+/* Project index number chip */
+[data-theme="coffee"] .project-index {
+  background: rgba(111, 78, 55, 0.1);
+  border: 1px solid rgba(111, 78, 55, 0.25);
+  color: #6F4E37;
+}
+
+/* Project badge & status-active */
+[data-theme="coffee"] .project-badge {
+  background: rgba(111, 78, 55, 0.06);
+}
+[data-theme="coffee"] .project-badge.status-active {
+  background: rgba(111, 78, 55, 0.12);
+  border-color: rgba(111, 78, 55, 0.3);
+  color: #6F4E37;
+}
+
+/* Project body inner */
+[data-theme="coffee"] .project-tab-body {
+  background: #FFFDF8;
+}
+
+/* Project meta box (Role, Timeline, Tech) — replace dark box with same background */
+[data-theme="coffee"] .project-meta-strip {
+  background: #FFFDF8;
+  border: 1px solid rgba(111, 78, 55, 0.2);
+  color: #3C2415;
+}
+
+[data-theme="coffee"] .project-meta-strip .meta-item {
+  color: #3C2415;
+}
+
+[data-theme="coffee"] .project-meta-strip .meta-label {
+  color: #6F4E37;
+}
+
+/* Project bullet points — replace grey/blue text with Cafe Latte font color */
+[data-theme="coffee"] .resume-bullet-list li {
+  color: #3C2415;
+}
+
+[data-theme="coffee"] .resume-bullet-list li::before {
+  color: #6F4E37;
+}
+
+[data-theme="coffee"] .resume-bullet-list li:hover {
+  color: #3C2415;
+}
+
+/* Contact Section & cards */
+[data-theme="coffee"] .contact-card {
+  background: #FFFDF8;
+}
+
+[data-theme="coffee"] .contact-item {
+  background: #FFFDF8;
+  border-color: rgba(111, 78, 55, 0.2);
+}
+
+[data-theme="coffee"] .contact-item:hover {
+  background: #FBF6EE;
+  border-color: rgba(111, 78, 55, 0.35);
+}
+
+[data-theme="coffee"] .contact-item-icon {
+  background: rgba(111, 78, 55, 0.08);
+  border: 1px solid rgba(111, 78, 55, 0.2);
+  color: #6F4E37;
+}
+
+[data-theme="coffee"] .contact-label {
+  color: #8B6E53;
+}
+
+[data-theme="coffee"] .contact-value {
+  color: #3C2415;
+}
+
+[data-theme="coffee"] .contact-prompt-heading {
+  color: #6F4E37;
+}
+
+[data-theme="coffee"] .contact-subtext {
+  color: #8B6E53;
+}
+
+[data-theme="coffee"] .copy-btn {
+  background: rgba(111, 78, 55, 0.06);
+  border: 1px solid rgba(111, 78, 55, 0.2);
+  color: #6F4E37;
+}
+
+[data-theme="coffee"] .copy-btn:hover {
+  background: rgba(111, 78, 55, 0.15);
+  border-color: rgba(111, 78, 55, 0.4);
+  color: #3C2415;
+}
+
+/* Ambient glow kill */
+[data-theme="coffee"] .ambient-glow {
+  display: none;
+}
+
+/* Edu school text color (uses --accent-green, already overridden but be explicit) */
+[data-theme="coffee"] .edu-school {
+  color: #6F4E37;
+}
+
+/* Edu dates */
+[data-theme="coffee"] .edu-dates {
+  color: #8B6E53;
+}
+
 /* Light / Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -524,6 +911,7 @@ body {
 
 .dot-emerald { background-color: #00ff9d; box-shadow: 0 0 6px #00ff9d; }
 .dot-obsidian { background-color: #ffffff; box-shadow: 0 0 6px #ffffff; }
+.dot-coffee { background-color: #6F4E37; box-shadow: 0 0 6px #6F4E37; }
 
 
 /* ==========================================================================
