@@ -1,63 +1,21 @@
-# M Surya Teja - Portfolio Website
+# M. Surya Teja — Portfolio Website
 
-A developer-focused portfolio for **M Surya Teja** (Senior Backend Engineer | Golang), built with clean Vanilla HTML5, CSS3, and JavaScript, designed around a terminal/IDE developer aesthetic.
+Personal portfolio for **M. Surya Teja** (Senior Software Engineer | Golang), built with semantic HTML5, modern CSS3, and vanilla JavaScript under the **Bernabéu After Dark** editorial design system.
 
-## Features
+## Overview
 
-- **Header / Hero (`>_ who-am-I`)**:
-  - Name: **M Surya Teja**
-  - Role: **Senior Backend Engineer | Golang**
-  - Location: **Ongole, Andhra Pradesh, India**
-  - Instant contact pills with one-click copy buttons for Phone (`+91-8699605143`) and Email (`suryatejam98@gmail.com`).
-  - Quick external links to **GitHub**, **GitLab**, and **LinkedIn**.
-- **About Section**:
-  - Full resume narrative emphasizing 6+ years of distributed systems, Go-kit, PostgreSQL, Docker, Kubernetes, AWS Step Functions, and real-time SSE.
-  - Highlights chips (6+ Years, Golang Core, Distributed Systems, SSE & Caching, AI Agents).
-- **Technical Skills**:
-  - Categorized badges for **Languages**, **Database & Caching**, **Messaging & Real-Time**, **Backend Architecture**, **Cloud & Infrastructure**, **Monitoring & Observability**, and **Development & Collaboration**.
-- **Experience & Education Overview**:
-  - Timeline of roles at **Fountane** and **Gopherslab Technologies**.
-  - Degree information from **Lovely Professional University**.
-- **Projects (Option A - Collapsible Tabs)**:
-  - Global **"Collapse All Tabs" / "Expand All Tabs"** toggle button.
-  - Smooth collapsible accordion tabs for:
-    - `01. ASI - PMS` [Active]
-    - `02. Rakuten Viki` [Production Scale]
-    - `03. Help Now` [Healthcare & FinTech]
-    - `04. Hackathon` [Internal Product]
-  - Complete resume bullet points preserved under each project.
-- **Bottom Contact Section**:
-  - Dedicated connection cards with copy-to-clipboard functionality and links.
-- **Theme Switcher**:
-  - **🟢 Terminal Emerald**: Deep charcoal with neon green accents and glowing terminal cursor.
-  - **⚪ Minimal Obsidian**: High-contrast, sleek monochrome black-and-white engineer aesthetic.
-  - Automatically saved to `localStorage`.
-- **Print / PDF Export**:
-  - One-click print styling (`@media print`) formatted as a clean resume document.
+- **Sticky Navigation & Mobile Drawer**: Smooth section scrolling, active scrollspy state, resume download link, and an accessible native `<dialog>` drawer for narrow viewports.
+- **Editorial Hero**: Strong typographic hierarchy (`Space Grotesk`, `Inter`, `JetBrains Mono`), primary/secondary CTAs, direct social links, and core engineering highlights.
+- **Engineering Profile & Expertise**: Structured two-column bio paired with categorized technical expertise across Backend Engineering, Data & Messaging, Cloud & Infrastructure, and Engineering & Observability.
+- **Career Timeline**: Vertical career timeline with expandable role breakdowns preserving exact employment history at **Fountane** and **Gopherslab Technologies**.
+- **Selected Projects & Case Studies**: Showcase cards with expandable 7-part case studies (Overview, Business Problem, System Architecture, Technical Challenges, Responsibilities, Engineering Decisions, Outcomes & Impact) plus a global **Expand All / Collapse All** toggle.
+- **Engineering Principles, Education & Contact**: Four engineering principle blocks, compact academic record (**Lovely Professional University**), one-click clipboard copy with live toast feedback, and a downloadable PDF resume (`M-Surya-Teja-Resume.pdf`).
+- **Accessibility & Print**: Keyboard-navigable disclosures, visible `:focus-visible` states, `prefers-reduced-motion` support, and `@media print` resume styling.
 
 ## Running Locally
 
-To preview locally:
-
 ```bash
-# Using Python
 python3 -m http.server 8080
-
-# Or using Node / npx
-npx serve .
 ```
 
 Then open [http://localhost:8080](http://localhost:8080) in your browser.
-
-## Deployment to GitHub Pages
-
-Since this repository is a static site (`index.html`, `style.css`, `app.js`), you can host it for free on GitHub Pages:
-
-1. Push to your repository:
-   ```bash
-   git add .
-   git commit -m "feat: portfolio website with Option A collapsible terminal layout"
-   git push origin main
-   ```
-2. In your GitHub repository settings, navigate to **Pages** &rarr; set Branch to **main** and `/ (root)`.
-3. Your portfolio will be live at `https://suryateja1698.github.io/portfolio/`.

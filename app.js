@@ -1,178 +1,265 @@
 /**
- * M Surya Teja - Portfolio Interactive Behaviors
- * Handles Accordion State (Individual & Collapse/Expand All),
- * Clipboard Copy with Toast, and Print Actions.
+ * M. Surya Teja — Bernabéu After Dark Portfolio Interactions
+ * Handles sticky header state, accessible modal drawer, scrollspy,
+ * case study disclosures, clipboard copy, and reduced-motion reveals.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Elements
-  const projectCards = Array.from(document.querySelectorAll('.project-tab-card'));
-  const toggleAllBtn = document.getElementById('toggleAllTabsBtn');
-  const toggleAllLabel = document.getElementById('toggleAllTabsLabel');
-  const toast = document.getElementById('toastNotification');
-  const backToTopBtn = document.getElementById('backToTopBtn');
-  const currentYearSpan = document.getElementById('currentYear');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Set current year
-  if (currentYearSpan) {
-    currentYearSpan.textContent = new Date().getFullYear();
+  // Dynamic footer year
+  const currentYearEl = document.getElementById('currentYear');
+  if (currentYearEl) {
+    currentYearEl.textContent = String(new Date().getFullYear());
   }
 
-  /* ==========================================================================
-     0. Theme Switching
-     ========================================================================== */
-  const themeSelect = document.getElementById('themeSelect');
-  const validThemes = ['emerald', 'obsidian', 'coffee'];
-  let savedTheme = localStorage.getItem('surya_portfolio_theme') || 'emerald';
-  if (!validThemes.includes(savedTheme)) {
-    savedTheme = 'emerald';
+  /* ========================================================================
+     1. Sticky Header Scroll State
+     ======================================================================== */
+  const siteHeader = document.getElementById('siteHeader');
+  if (siteHeader) {
+    const syncHeaderState = () => {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    syncHeaderState();
+    window.addEventListener('scroll', syncHeaderState, { passive: true });
   }
 
-  function applyTheme(themeName) {
-    document.documentElement.setAttribute('data-theme', themeName);
-    if (themeSelect) {
-      themeSelect.value = themeName;
-    }
-    localStorage.setItem('surya_portfolio_theme', themeName);
-  }
+  /* ========================================================================
+     2. Mobile Navigation Drawer (Native Modal <dialog>)
+     ======================================================================== */
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerPanel = document.getElementById('mobileDrawerPanel');
+  const mobileMenuOpen = document.getElementById('mobileMenuOpen');
+  const mobileMenuClose = document.getElementById('mobileMenuClose');
 
-  // Initialize theme
-  applyTheme(savedTheme);
+  if (mobileDrawer && mobileDrawerPanel && mobileMenuOpen && mobileMenuClose) {
+    const openDrawer = () => {
+      if (!mobileDrawer.open) {
+        mobileDrawer.showModal();
+        mobileMenuOpen.setAttribute('aria-expanded', 'true');
+      }
+    };
 
-  // Dropdown selector change
-  if (themeSelect) {
-    themeSelect.addEventListener('change', (e) => {
-      applyTheme(e.target.value);
-      const selectedOptionText = themeSelect.options[themeSelect.selectedIndex].text;
-      showToast(`Theme: ${selectedOptionText}`);
-    });
-  }
+    const closeDrawer = () => {
+      if (mobileDrawer.open) {
+        mobileDrawer.close();
+      }
+    };
 
-  /* ==========================================================================
-     1. Accordion Controls: Individual & Global Toggle
-     ========================================================================== */
+    mobileMenuOpen.addEventListener('click', openDrawer);
+    mobileMenuClose.addEventListener('click', closeDrawer);
 
-  // Initially collapse all project cards by default
-  projectCards.forEach((card) => {
-    const header = card.querySelector('.project-tab-header');
-    card.classList.remove('is-open');
-    header.setAttribute('aria-expanded', 'false');
-  });
-  updateToggleAllButtonState();
-
-  // Individual Tab Toggle
-  projectCards.forEach((card) => {
-    const header = card.querySelector('.project-tab-header');
-    
-    // Click event
-    header.addEventListener('click', (e) => {
-      // Don't toggle if clicking an interactive link inside header
-      if (e.target.closest('a') || e.target.closest('button')) return;
-      toggleCard(card);
+    mobileDrawer.addEventListener('close', () => {
+      mobileMenuOpen.setAttribute('aria-expanded', 'false');
     });
 
-    // Keyboard accessibility (Enter / Space)
-    header.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleCard(card);
+    // Backdrop click outside the sheet dismisses the modal drawer
+    mobileDrawer.addEventListener('click', (event) => {
+      if (!mobileDrawerPanel.contains(event.target)) {
+        closeDrawer();
       }
     });
-  });
 
-  function toggleCard(card) {
-    const isOpen = card.classList.contains('is-open');
-    const header = card.querySelector('.project-tab-header');
-
-    if (isOpen) {
-      card.classList.remove('is-open');
-      header.setAttribute('aria-expanded', 'false');
-    } else {
-      card.classList.add('is-open');
-      header.setAttribute('aria-expanded', 'true');
-    }
-    updateToggleAllButtonState();
+    // Close drawer automatically after selecting a section link
+    mobileDrawer.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
   }
 
-  // Global "Collapse All" / "Expand All"
-  if (toggleAllBtn) {
+  /* ========================================================================
+     3. Scrollspy (Accurate Active Section Tracking)
+     ======================================================================== */
+  const desktopLinks = Array.from(document.querySelectorAll('#desktopNavList .nav-link'));
+  const drawerLinks = Array.from(document.querySelectorAll('.drawer-nav-link'));
+  const allNavLinks = [...desktopLinks, ...drawerLinks];
+
+  const setActiveNavTarget = (sectionId) => {
+    allNavLinks.forEach((link) => {
+      const isMatch = Boolean(sectionId) && link.getAttribute('href') === `#${sectionId}`;
+      link.classList.toggle('is-active', isMatch);
+      link.setAttribute('aria-current', isMatch ? 'true' : 'false');
+    });
+  };
+
+  const trackedIds = ['hero', 'about', 'expertise', 'experience', 'projects', 'principles', 'education', 'contact'];
+  const trackedSections = trackedIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  const navTargetMap = {
+    hero: '',
+    about: 'about',
+    expertise: 'expertise',
+    experience: 'experience',
+    projects: 'projects',
+    principles: 'projects',
+    education: 'projects',
+    contact: 'contact',
+  };
+
+  const updateScrollspy = () => {
+    const anchorY = window.scrollY + Math.round(window.innerHeight * 0.32);
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (atBottom) {
+      setActiveNavTarget('contact');
+      return;
+    }
+
+    let currentId = 'hero';
+    for (const sec of trackedSections) {
+      if (sec.offsetTop <= anchorY) {
+        currentId = sec.id;
+      }
+    }
+    setActiveNavTarget(navTargetMap[currentId] ?? '');
+  };
+
+  updateScrollspy();
+  window.addEventListener('scroll', updateScrollspy, { passive: true });
+
+  /* ========================================================================
+     4. Expand / Collapse All Project Case Studies
+     ======================================================================== */
+  const projectsList = document.getElementById('projectsList');
+  const toggleAllBtn = document.getElementById('toggleAllProjectsBtn');
+  const toggleAllLabel = document.getElementById('toggleAllProjectsLabel');
+
+  if (projectsList && toggleAllBtn && toggleAllLabel) {
+    const caseDisclosures = Array.from(projectsList.querySelectorAll('.project-case-disclosure'));
+
+    const syncToggleAllButton = () => {
+      const anyOpen = caseDisclosures.some((details) => details.open);
+      toggleAllBtn.setAttribute('aria-expanded', String(anyOpen));
+      toggleAllLabel.textContent = anyOpen ? 'Collapse All Case Studies' : 'Expand All Case Studies';
+    };
+
     toggleAllBtn.addEventListener('click', () => {
-      const anyOpen = projectCards.some(card => card.classList.contains('is-open'));
-
-      if (anyOpen) {
-        // Collapse all
-        projectCards.forEach(card => {
-          card.classList.remove('is-open');
-          card.querySelector('.project-tab-header').setAttribute('aria-expanded', 'false');
-        });
-      } else {
-        // Expand all
-        projectCards.forEach(card => {
-          card.classList.add('is-open');
-          card.querySelector('.project-tab-header').setAttribute('aria-expanded', 'true');
-        });
-      }
-      updateToggleAllButtonState();
+      const anyOpen = caseDisclosures.some((details) => details.open);
+      const nextOpen = !anyOpen;
+      caseDisclosures.forEach((details) => {
+        details.open = nextOpen;
+      });
+      syncToggleAllButton();
     });
+
+    // toggle events on <details> do not bubble, so capture at the container
+    projectsList.addEventListener(
+      'toggle',
+      (event) => {
+        if (event.target instanceof HTMLDetailsElement && event.target.classList.contains('project-case-disclosure')) {
+          syncToggleAllButton();
+        }
+      },
+      { capture: true }
+    );
+
+    syncToggleAllButton();
   }
 
-  function updateToggleAllButtonState() {
-    if (!toggleAllBtn || !toggleAllLabel) return;
-    const anyOpen = projectCards.some(card => card.classList.contains('is-open'));
-
-    if (anyOpen) {
-      toggleAllLabel.textContent = 'Collapse All Tabs';
-      toggleAllBtn.setAttribute('aria-expanded', 'true');
-    } else {
-      toggleAllLabel.textContent = 'Expand All Tabs';
-      toggleAllBtn.setAttribute('aria-expanded', 'false');
-    }
-  }
-
-  /* ==========================================================================
-     2. Copy to Clipboard Functionality
-     ========================================================================== */
-  const copyButtons = document.querySelectorAll('[data-copy]');
-  copyButtons.forEach(btn => {
-    btn.addEventListener('click', async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const textToCopy = btn.getAttribute('data-copy');
-      
-      try {
-        await navigator.clipboard.writeText(textToCopy);
-        showToast(`Copied "${textToCopy}" to clipboard!`);
-      } catch (err) {
-        // Fallback for older browsers
-        const textarea = document.createElement('textarea');
-        textarea.value = textToCopy;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast(`Copied "${textToCopy}" to clipboard!`);
+  /* ========================================================================
+     4b. Timeline -> Case Study Deep-Link & Auto-Open
+     ======================================================================== */
+  document.querySelectorAll('[data-open-case]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('data-open-case');
+      if (!targetId) return;
+      const card = document.getElementById(targetId);
+      const disclosure = card?.querySelector('.project-case-disclosure');
+      if (disclosure && !disclosure.open) {
+        disclosure.open = true;
       }
     });
   });
 
-  let toastTimeout = null;
-  function showToast(message) {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('show');
+  /* ========================================================================
+     5. Clipboard Copy & Live Toast Notifications
+     ======================================================================== */
+  const toastEl = document.getElementById('toastNotification');
+  let toastTimer = null;
 
-    if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2500);
+  const showToast = (message) => {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 2400);
+  };
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.getAttribute('data-copy');
+      if (!value) return;
+
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast(`Copied ${value} to clipboard`);
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = value;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`Copied ${value} to clipboard`);
+      }
+    });
+  });
+
+  /* ========================================================================
+     6. Scroll Reveal (Opt-in when prefers-reduced-motion is no-preference)
+     ======================================================================== */
+  const revealTargets = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (revealTargets.length > 0) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealTargets.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const pending = [];
+
+      revealTargets.forEach((el) => {
+        if (el.getBoundingClientRect().top < vh * 0.96) {
+          el.classList.add('is-revealed');
+        } else {
+          pending.push(el);
+        }
+      });
+
+      if (pending.length > 0) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+        );
+
+        pending.forEach((el) => revealObserver.observe(el));
+      }
+    }
   }
 
-  /* ==========================================================================
-     3. Back to Top Action
-     ========================================================================== */
+  /* ========================================================================
+     7. Back to Top
+     ======================================================================== */
+  const backToTopBtn = document.getElementById('backToTopBtn');
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     });
   }
 });

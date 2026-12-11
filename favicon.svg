@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#080D19"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#D4AF65" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="14" y="41" fill="#F5F5F2" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.03em">ST</text>
+  <path d="M48 18L49.4 22.1H53.7L50.2 24.6L51.5 28.7L48 26.2L44.5 28.7L45.8 24.6L42.3 22.1H46.6L48 18Z" fill="#D4AF65"/>
+</svg>

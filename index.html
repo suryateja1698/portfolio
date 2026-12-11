@@ -3,14 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>M Surya Teja | Senior Software Engineer | Golang</title>
-  <meta name="description" content="Senior Software Engineer with 6+ years experience in Golang, distributed systems, Go-kit, PostgreSQL, Docker, Kubernetes, AWS Step Functions, and real-time SSE.">
-  
-  <!-- Google Fonts: JetBrains Mono & Inter -->
+  <title>M. Surya Teja — Senior Software Engineer | Golang</title>
+  <meta name="description" content="Senior Software Engineer with 6+ years of backend experience in Golang, distributed systems, Go-kit, PostgreSQL, AWS Step Functions, Docker, Kubernetes, and real-time SSE.">
+  <meta name="author" content="M. Surya Teja">
+  <meta name="theme-color" content="#080D19">
+
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:title" content="M. Surya Teja — Senior Software Engineer | Golang">
+  <meta property="og:description" content="Designing and building reliable backend systems, distributed services, and cloud-native applications using Go and modern infrastructure.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="M. Surya Teja — Senior Software Engineer | Golang">
+  <meta name="twitter:description" content="Senior Software Engineer specializing in Golang, distributed systems, and cloud-native backend architecture.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js-enabled');</script>
   <link rel="stylesheet" href="style.css">
 
   <!-- Vercel Web Analytics -->
@@ -20,509 +34,982 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow glow-1" aria-hidden="true"></div>
-  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Navigation / Terminal Bar -->
-  <header class="terminal-nav-header">
-    <div class="nav-container">
-      <div class="terminal-dots" aria-hidden="true">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-        <span class="terminal-session-label">surya@prod-go-node: ~</span>
-      </div>
-      <div class="nav-actions">
-        <!-- Theme Picker -->
-        <div class="theme-picker-container">
-          <label for="themeSelect" class="theme-picker-label" title="Switch Theme">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            <span>Theme:</span>
-          </label>
-          <select id="themeSelect" class="theme-select-dropdown" aria-label="Select Theme">
-            <option value="emerald">🟢 Terminal Emerald</option>
-            <option value="obsidian">⚪ Minimal Obsidian</option>
-            <option value="coffee">☕ Café Latte</option>
-          </select>
-        </div>
+  <!-- Layered Night-Stadium Atmospheric Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
-        <span class="status-badge">
-          <span class="pulse-indicator"></span> Available for Remote Roles
-        </span>
-      </div>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-mark" aria-label="ST Engineering — Back to top">
+        <span>ST</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-sub">ENGINEERING</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list" id="desktopNavList">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#expertise" class="nav-link">Expertise</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <a href="M-Surya-Teja-Resume.pdf" download="M-Surya-Teja-Resume.pdf" class="nav-resume-link">
+          <span>Resume</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          id="mobileMenuOpen"
+          class="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="page-container">
-    
-    <!-- 1. TOP SECTION: Name, Title, Contact Quick-Links -->
-    <section class="hero-section" id="hero">
-      <div class="hero-prompt">
-        <span class="prompt-symbol">&gt;_</span>
-        <span class="prompt-text">who-am-I</span>
-      </div>
-      
-      <div class="profile-header">
-        <div class="profile-title-group">
-          <h1 class="engineer-name">M Surya Teja</h1>
-          <h2 class="engineer-role">
-            Senior Software Engineer <span class="role-separator">|</span> <span class="accent-text">Golang</span>
-          </h2>
-        </div>
-        
-        <div class="location-badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Ongole, Andhra Pradesh, India</span>
-        </div>
-      </div>
-
-      <!-- Quick Contact Pills -->
-      <div class="contact-pills-bar">
-        <a href="tel:+918699605143" class="contact-pill" title="Call Surya">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>+91-8699605143</span>
-          <button class="copy-mini-btn" data-copy="+918699605143" aria-label="Copy phone number" title="Copy">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  <!-- Mobile Navigation Drawer (Native Modal <dialog>) -->
+  <dialog id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-panel" id="mobileDrawerPanel">
+      <div>
+        <div class="drawer-header">
+          <span class="brand-mark">
+            <span>ST</span>
+            <span class="brand-sep" aria-hidden="true">/</span>
+            <span class="brand-sub">ENGINEERING</span>
+          </span>
+          <button type="button" id="mobileMenuClose" class="drawer-close-btn" aria-label="Close navigation menu" autofocus>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
           </button>
-        </a>
+        </div>
 
-        <a href="mailto:suryatejam98@gmail.com" class="contact-pill" title="Email Surya">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span>suryatejam98@gmail.com</span>
-          <button class="copy-mini-btn" data-copy="suryatejam98@gmail.com" aria-label="Copy email" title="Copy">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
-        </a>
-
-        <a href="https://github.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="contact-pill external-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span>github.com/suryateja1698</span>
-          <span class="arrow-icon">↗</span>
-        </a>
-
-        <a href="https://gitlab.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="contact-pill external-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="m23.6 9.6-1.5-4.5c-.2-.6-1-1-1.6-.7-.6.2-1 .9-.9 1.5l1.1 3.5H3.3l1.1-3.5c.2-.6-.2-1.3-.9-1.5-.6-.2-1.4.1-1.6.7L.4 9.6c-.3.8-.1 1.7.5 2.2L12 21.6l11.1-9.8c.6-.5.8-1.4.5-2.2z"/></svg>
-          <span>gitlab.com/suryateja1698</span>
-          <span class="arrow-icon">↗</span>
-        </a>
-
-        <a href="https://www.linkedin.com/in/surya-teja-marella-016b061a9/" target="_blank" rel="noopener noreferrer" class="contact-pill external-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          <span>linkedin.com/in/surya-teja-marella</span>
-          <span class="arrow-icon">↗</span>
-        </a>
+        <nav aria-label="Mobile sections">
+          <ul class="drawer-nav-list">
+            <li><a href="#about" class="drawer-nav-link"><span>About</span><span class="drawer-nav-index">01</span></a></li>
+            <li><a href="#expertise" class="drawer-nav-link"><span>Expertise</span><span class="drawer-nav-index">02</span></a></li>
+            <li><a href="#experience" class="drawer-nav-link"><span>Experience</span><span class="drawer-nav-index">03</span></a></li>
+            <li><a href="#projects" class="drawer-nav-link"><span>Projects</span><span class="drawer-nav-index">04</span></a></li>
+            <li><a href="#principles" class="drawer-nav-link"><span>Principles</span><span class="drawer-nav-index">05</span></a></li>
+            <li><a href="#contact" class="drawer-nav-link"><span>Contact</span><span class="drawer-nav-index">06</span></a></li>
+          </ul>
+        </nav>
       </div>
 
-    </section>
-
-    <!-- 2. ABOUT SECTION -->
-    <section class="content-section" id="about">
-      <div class="section-terminal-bar">
-        <span class="section-tag">// Section: About</span>
+      <div class="drawer-footer">
+        <a href="M-Surya-Teja-Resume.pdf" download="M-Surya-Teja-Resume.pdf" class="btn btn-gold">
+          Download Resume
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </a>
+        <a href="mailto:suryatejam98@gmail.com" class="social-text-link">suryatejam98@gmail.com</a>
       </div>
-      <div class="card terminal-card about-card">
-        <p class="about-text">
-          Experienced Software Engineer with 6+ years of backend development experience, primarily using Golang, with strong expertise in building and migrating distributed systems using Go-kit, PostgreSQL, Docker, and Kubernetes. Hands-on experience designing and operating workflows with AWS Step Functions and delivering production-ready services at scale. Experienced in real-time systems using SSE, API performance optimization through caching, and end-to-end feature delivery through close collaboration with frontend and UX teams. Strong ability to translate client and UX requirements into practical technical solutions aligned with existing architecture. Leverages AI-assisted development and coding agents to accelerate implementation while maintaining code quality, review standards, and engineering best practices.
+    </div>
+  </dialog>
+
+  <main id="main-content">
+
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero-section" id="hero" tabindex="-1">
+      <!-- Subtle architectural center-circle / stadium geometry -->
+      <svg class="hero-geometry" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="320" cy="280" r="240" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+        <circle cx="320" cy="280" r="168" stroke="rgba(212,175,101,0.075)" stroke-width="1" stroke-dasharray="4 8"/>
+        <circle cx="320" cy="280" r="76" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="320" y1="10" x2="320" y2="550" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+        <line x1="40" y1="280" x2="590" y2="280" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+        <circle cx="320" cy="280" r="3" fill="rgba(212,175,101,0.28)"/>
+      </svg>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <svg class="star-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.6 7.4H22l-6 4.4 2.3 7.4L12 16.8l-6.3 4.4L8 13.8 2 9.4h7.4L12 2z"/>
+          </svg>
+          <span>Senior Software Engineer · India</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Building systems.<br>
+          <span class="hero-headline-accent">Engineering scale.</span>
+        </h1>
+
+        <div class="hero-identity">
+          <p class="hero-name">M. Surya Teja</p>
+          <p class="hero-role">Senior Software Engineer | Golang</p>
+        </div>
+
+        <p class="hero-description">
+          I design and build reliable backend systems, distributed services, and cloud-native applications using Go and modern infrastructure.
         </p>
 
-        <!-- Quick Summary Metrics / Badges -->
-        <div class="metric-tags-strip">
-          <span class="stat-chip"><strong class="accent-text">6+</strong> Years Experience</span>
-          <span class="stat-chip"><strong class="accent-text">Golang</strong> Core Focus</span>
-          <span class="stat-chip"><strong class="accent-text">Distributed</strong> Systems</span>
-          <span class="stat-chip"><strong class="accent-text">AWS Step Functions</strong> Orchestration</span>
-          <span class="stat-chip"><strong class="accent-text">Real-Time</strong> SSE & Caching</span>
-          <span class="stat-chip"><strong class="accent-text">AI Agents</strong> Accelerated Dev</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. SKILLS SECTION -->
-    <section class="content-section" id="skills">
-      <div class="section-terminal-bar">
-        <span class="section-tag">// Section: Technical Skills</span>
-      </div>
-
-      <div class="skills-grid">
-        <!-- Languages -->
-        <div class="skill-category-card">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Languages</h3>
-          </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">Golang</span>
-            <span class="skill-pill highlight-pill">Ruby</span>
-          </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-gold">
+            <span>Explore My Work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <a href="M-Surya-Teja-Resume.pdf" download="M-Surya-Teja-Resume.pdf" class="btn btn-outline">
+            <span>Download Resume</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
         </div>
 
-        <!-- Database & Caching -->
-        <div class="skill-category-card">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Database &amp; Caching</h3>
-          </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">PostgreSQL</span>
-            <span class="skill-pill highlight-pill">Redis</span>
-          </div>
+        <div class="hero-socials" aria-label="Social and contact links">
+          <a href="https://github.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="social-text-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://gitlab.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="social-text-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6 9.6-1.5-4.5c-.2-.6-1-1-1.6-.7-.6.2-1 .9-.9 1.5l1.1 3.5H3.3l1.1-3.5c.2-.6-.2-1.3-.9-1.5-.6-.2-1.4.1-1.6.7L.4 9.6c-.3.8-.1 1.7.5 2.2L12 21.6l11.1-9.8c.6-.5.8-1.4.5-2.2z"/></svg>
+            <span>GitLab</span>
+          </a>
+          <a href="https://www.linkedin.com/in/surya-teja-marella-016b061a9/" target="_blank" rel="noopener noreferrer" class="social-text-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:suryatejam98@gmail.com" class="social-text-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>suryatejam98@gmail.com</span>
+          </a>
         </div>
 
-        <!-- Messaging & Real-Time -->
-        <div class="skill-category-card">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Messaging &amp; Real-Time</h3>
+        <div class="hero-highlights" aria-label="Core engineering highlights">
+          <div class="highlight-cell">
+            <div class="highlight-value highlight-value-gold">6+ Years</div>
+            <div class="highlight-label">Backend Experience</div>
           </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">RabbitMQ</span>
-            <span class="skill-pill highlight-pill">Server-Sent Events (SSE)</span>
+          <div class="highlight-cell">
+            <div class="highlight-value">Golang</div>
+            <div class="highlight-label">Primary Specialization</div>
           </div>
-        </div>
-
-        <!-- Backend -->
-        <div class="skill-category-card">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Backend Architecture</h3>
+          <div class="highlight-cell">
+            <div class="highlight-value">Distributed Systems</div>
+            <div class="highlight-label">Go-kit · RabbitMQ · SSE</div>
           </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">REST APIs</span>
-            <span class="skill-pill highlight-pill">GraphQL</span>
-            <span class="skill-pill highlight-pill">GORM</span>
-            <span class="skill-pill highlight-pill">Go-kit</span>
-          </div>
-        </div>
-
-        <!-- Cloud & Infrastructure -->
-        <div class="skill-category-card">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Cloud &amp; Infrastructure</h3>
-          </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">AWS Step Functions / State Machines</span>
-            <span class="skill-pill highlight-pill">AWS S3</span>
-            <span class="skill-pill highlight-pill">AWS CloudWatch</span>
-            <span class="skill-pill highlight-pill">AWS Lambda</span>
-            <span class="skill-pill highlight-pill">Docker</span>
-            <span class="skill-pill highlight-pill">Kubernetes</span>
-          </div>
-        </div>
-
-        <!-- Monitoring & Observability -->
-        <div class="skill-category-card">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Monitoring &amp; Observability</h3>
-          </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">Datadog</span>
-            <span class="skill-pill highlight-pill">Mux</span>
-          </div>
-        </div>
-
-        <!-- Development & Collaboration -->
-        <div class="skill-category-card full-width-category">
-          <div class="category-header">
-            <span class="category-icon">&gt;</span>
-            <h3 class="category-title">Development &amp; Collaboration</h3>
-          </div>
-          <div class="skills-pill-group">
-            <span class="skill-pill highlight-pill">Git</span>
-            <span class="skill-pill highlight-pill">Jira</span>
-            <span class="skill-pill highlight-pill">Confluence</span>
-            <span class="skill-pill highlight-pill">Cursor</span>
-            <span class="skill-pill highlight-pill">AI Coding Agents</span>
-            <span class="skill-pill highlight-pill">UX / Frontend Collaboration</span>
+          <div class="highlight-cell">
+            <div class="highlight-value highlight-value-gold">AWS</div>
+            <div class="highlight-label">Step Functions · Kubernetes</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & EDUCATION METADATA OVERVIEW -->
-    <section class="content-section" id="experience-education">
-      <div class="section-terminal-bar">
-        <span class="section-tag">// Section: Experience &amp; Education Overview</span>
-      </div>
-      
-      <div class="meta-two-column">
-        <!-- Experience Card -->
-        <div class="card terminal-card">
-          <div class="mini-card-header">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <h3 class="mini-card-title">Experience Roles</h3>
-          </div>
-          <div class="timeline-compact">
-            <div class="timeline-row">
-              <div class="timeline-dot-active"></div>
-              <div class="timeline-content">
-                <div class="timeline-role">Senior Software Engineer (Consultant)</div>
-                <div class="timeline-company">Fountane <span class="badge-tag">Current</span> <span class="meta-tag">Remote</span></div>
-                <div class="timeline-date">Feb 2026 – Current</div>
-              </div>
-            </div>
-
-            <div class="timeline-row">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <div class="timeline-role">Senior Software Engineer</div>
-                <div class="timeline-company">Gopherslab Technologies <span class="meta-tag">Remote</span></div>
-                <div class="timeline-date">Jan 2024 – Mar 2026</div>
-              </div>
-            </div>
-
-            <div class="timeline-row">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <div class="timeline-role">Software Engineer</div>
-                <div class="timeline-company">Gopherslab Technologies <span class="meta-tag">Remote</span></div>
-                <div class="timeline-date">Oct 2020 – Jan 2024</div>
-              </div>
-            </div>
-          </div>
+    <!-- ====================================================================
+         ABOUT / ENGINEERING PROFILE
+         ==================================================================== -->
+    <section class="section section-banded" id="about" tabindex="-1">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">01 · Profile</span>
+          <h2 class="section-title">Engineering Profile</h2>
         </div>
 
-        <!-- Education Card -->
-        <div class="card terminal-card">
-          <div class="mini-card-header">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
-            <h3 class="mini-card-title">Education</h3>
+        <div class="about-grid" data-reveal>
+          <div class="about-sidebar">
+            <p class="about-lead">
+              Backend architect focused on dependable Go services, resilient distributed workflows, and disciplined production execution.
+            </p>
+
+            <dl class="about-meta-list">
+              <div class="about-meta-row">
+                <dt class="about-meta-key">Location</dt>
+                <dd class="about-meta-val">Ongole, Andhra Pradesh, India</dd>
+              </div>
+              <div class="about-meta-row">
+                <dt class="about-meta-key">Engagement</dt>
+                <dd class="about-meta-val">Remote &amp; Consulting</dd>
+              </div>
+              <div class="about-meta-row">
+                <dt class="about-meta-key">Core Focus</dt>
+                <dd class="about-meta-val">Backend · Cloud · Real-Time</dd>
+              </div>
+              <div class="about-meta-row">
+                <dt class="about-meta-key">Availability</dt>
+                <dd class="about-meta-val is-gold">Open to Remote Roles</dd>
+              </div>
+            </dl>
           </div>
-          <div class="education-content">
-            <div class="edu-degree">Bachelor's of Computer Science</div>
-            <div class="edu-school">Lovely Professional University</div>
-            <div class="edu-location">Jalandhar, Punjab</div>
-            <div class="edu-years">2015 – 2019</div>
+
+          <div class="about-prose">
+            <p>
+              Backend specialist with <strong>6+ years of production software engineering experience</strong>, building and migrating distributed systems in <strong>Golang</strong> with Go-kit, PostgreSQL, Docker, and Kubernetes, alongside orchestrated workflows on AWS Step Functions and real-time Server-Sent Events (SSE) delivery.
+            </p>
+            <p>
+              I partner directly with product, UX, and frontend teams to translate business requirements into pragmatic technical architecture aligned with existing systems—leveraging API caching, clean service boundaries, and AI-assisted coding workflows with Cursor while maintaining strict code review and engineering standards.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. PROJECTS SECTION: Collapsible Accordion Tabs with "Collapse All" -->
-    <section class="content-section" id="projects">
-      <div class="projects-section-header">
-        <div class="section-terminal-bar">
-          <span class="section-tag">// Section: Projects (Detailed Breakdown)</span>
+    <!-- ====================================================================
+         TECHNICAL EXPERTISE
+         ==================================================================== -->
+    <section class="section" id="expertise" tabindex="-1">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">02 · Expertise</span>
+          <h2 class="section-title">Technical Expertise</h2>
+          <p class="section-subtitle">
+            Core languages, data stores, cloud orchestration, and observability tooling used across production systems.
+          </p>
         </div>
-        
-        <!-- Interactive Collapse All / Expand All Toggle -->
-        <div class="accordion-controls">
-          <button id="toggleAllTabsBtn" class="btn-terminal" aria-expanded="false">
-            <span class="btn-icon">↕</span>
-            <span id="toggleAllTabsLabel">Expand All Tabs</span>
+
+        <div class="expertise-ledger" data-reveal>
+          <div class="expertise-row">
+            <div class="expertise-group-head">
+              <span class="expertise-index">01</span>
+              <h3 class="expertise-title">Backend Engineering</h3>
+            </div>
+            <ul class="skill-inline-list" role="list">
+              <li class="skill-token">Golang</li>
+              <li class="skill-token">Ruby</li>
+              <li class="skill-token">REST APIs</li>
+              <li class="skill-token">GraphQL</li>
+              <li class="skill-token">GORM</li>
+              <li class="skill-token">Go-kit</li>
+            </ul>
+          </div>
+
+          <div class="expertise-row">
+            <div class="expertise-group-head">
+              <span class="expertise-index">02</span>
+              <h3 class="expertise-title">Data &amp; Messaging</h3>
+            </div>
+            <ul class="skill-inline-list" role="list">
+              <li class="skill-token">PostgreSQL</li>
+              <li class="skill-token">Redis</li>
+              <li class="skill-token">RabbitMQ</li>
+              <li class="skill-token">Server-Sent Events (SSE)</li>
+            </ul>
+          </div>
+
+          <div class="expertise-row">
+            <div class="expertise-group-head">
+              <span class="expertise-index">03</span>
+              <h3 class="expertise-title">Cloud &amp; Infrastructure</h3>
+            </div>
+            <ul class="skill-inline-list" role="list">
+              <li class="skill-token">AWS Step Functions</li>
+              <li class="skill-token">AWS S3</li>
+              <li class="skill-token">AWS CloudWatch</li>
+              <li class="skill-token">AWS Lambda</li>
+              <li class="skill-token">Docker</li>
+              <li class="skill-token">Kubernetes</li>
+            </ul>
+          </div>
+
+          <div class="expertise-row">
+            <div class="expertise-group-head">
+              <span class="expertise-index">04</span>
+              <h3 class="expertise-title">Engineering &amp; Observability</h3>
+            </div>
+            <ul class="skill-inline-list" role="list">
+              <li class="skill-token">Datadog</li>
+              <li class="skill-token">Mux</li>
+              <li class="skill-token">Git</li>
+              <li class="skill-token">Jira</li>
+              <li class="skill-token">Confluence</li>
+              <li class="skill-token">Cursor</li>
+              <li class="skill-token">AI Coding Agents</li>
+              <li class="skill-token">UX/Frontend Collaboration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROFESSIONAL EXPERIENCE
+         ==================================================================== -->
+    <section class="section section-banded" id="experience" tabindex="-1">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">03 · Experience</span>
+          <h2 class="section-title">Career Timeline</h2>
+          <p class="section-subtitle">
+            Six-plus years building backend services, leading service migrations, and owning production systems.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <!-- Role 1: Fountane -->
+          <li class="timeline-item is-current" data-reveal>
+            <div class="timeline-top">
+              <div>
+                <h3 class="timeline-role">Senior Software Engineer (Consultant)</h3>
+                <div class="timeline-company-row">
+                  <span class="timeline-company">Fountane</span>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-meta-text">Remote</span>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-meta-text timeline-meta-current">Current</span>
+                </div>
+              </div>
+              <span class="timeline-period">Feb 2026 – Present</span>
+            </div>
+
+            <p class="timeline-summary">
+              Senior consultant owning end-to-end feature delivery for ASI - PMS—from helping clarify requirements with product and UX through full-stack frontend and backend implementation.
+            </p>
+
+            <div class="timeline-actions">
+              <a href="#project-asi-pms" class="timeline-project-link" data-open-case="project-asi-pms">
+                <span>Inspect ASI - PMS Case Study</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <details class="disclosure">
+              <summary class="disclosure-summary">Role Scope &amp; Ownership</summary>
+              <div class="disclosure-body">
+                <div class="role-detail-grid">
+                  <div>
+                    <div class="detail-block-label">Mandate</div>
+                    <p class="detail-block-text">
+                      Full-cycle feature ownership on <strong>ASI - PMS</strong>, bridging requirements discovery with product and UX through both React frontend and Golang backend execution.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="detail-block-label">Ownership &amp; Collaboration</div>
+                    <ul class="detail-list">
+                      <li>Helped product, UX, and stakeholders understand and refine requirements, edge cases, and feasible workflows before defining API contracts.</li>
+                      <li>Implemented features end-to-end across both frontend (React) and backend (Golang, Go-kit, PostgreSQL) using Cursor and AI-assisted coding under review standards.</li>
+                      <li>Maintained consistent code quality across the full stack—from database schemas and REST APIs to client-side UI integration.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- Role 2: Gopherslab Senior Software Engineer -->
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-top">
+              <div>
+                <h3 class="timeline-role">Senior Software Engineer</h3>
+                <div class="timeline-company-row">
+                  <span class="timeline-company">Gopherslab Technologies</span>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-meta-text">Remote</span>
+                </div>
+              </div>
+              <span class="timeline-period">Jan 2024 – Mar 2026</span>
+            </div>
+
+            <p class="timeline-summary">
+              Led legacy service modernization, production deployments, observability standards, and on-call reliability for high-traffic streaming systems.
+            </p>
+
+            <div class="timeline-actions">
+              <a href="#project-rakuten-viki" class="timeline-project-link" data-open-case="project-rakuten-viki">
+                <span>Inspect Rakuten Viki Case Study</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <details class="disclosure">
+              <summary class="disclosure-summary">Role Scope &amp; Ownership</summary>
+              <div class="disclosure-body">
+                <div class="role-detail-grid">
+                  <div>
+                    <div class="detail-block-label">Mandate</div>
+                    <p class="detail-block-text">
+                      Technical leadership and production reliability ownership for distributed Go services handling millions of daily requests on <strong>Rakuten Viki</strong>.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="detail-block-label">Ownership &amp; Standards</div>
+                    <ul class="detail-list">
+                      <li>Directed cross-service migrations from legacy Ruby on Rails and older Go codebases into standardized Go-kit and GORM architectures.</li>
+                      <li>Owned Kubernetes/AWS production deployments, Datadog alerting, on-call incident response, and operational reliability.</li>
+                      <li>Raised team engineering quality through code reviews, unit and integration test coverage, and technical documentation.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <!-- Role 3: Gopherslab Software Engineer -->
+          <li class="timeline-item" data-reveal>
+            <div class="timeline-top">
+              <div>
+                <h3 class="timeline-role">Software Engineer</h3>
+                <div class="timeline-company-row">
+                  <span class="timeline-company">Gopherslab Technologies</span>
+                  <span class="timeline-sep" aria-hidden="true">·</span>
+                  <span class="timeline-meta-text">Remote</span>
+                </div>
+              </div>
+              <span class="timeline-period">Oct 2020 – Jan 2024</span>
+            </div>
+
+            <p class="timeline-summary">
+              Progressed from greenfield REST/GraphQL backend builds to operating multi-platform Go microservices and asynchronous processing pipelines.
+            </p>
+
+            <div class="timeline-actions">
+              <a href="#project-help-now" class="timeline-project-link" data-open-case="project-help-now">
+                <span>Inspect Help Now Case Study</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#project-rakuten-viki" class="timeline-project-link" data-open-case="project-rakuten-viki">
+                <span>Inspect Rakuten Viki Case Study</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <details class="disclosure">
+              <summary class="disclosure-summary">Role Scope &amp; Ownership</summary>
+              <div class="disclosure-body">
+                <div class="role-detail-grid">
+                  <div>
+                    <div class="detail-block-label">Progression</div>
+                    <p class="detail-block-text">
+                      Delivered end-to-end backend services for <strong>Help Now</strong> before scaling into distributed playback systems on <strong>Rakuten Viki</strong>.
+                    </p>
+                  </div>
+                  <div>
+                    <div class="detail-block-label">Key Growth Milestones</div>
+                    <ul class="detail-list">
+                      <li>Owned initial greenfield system design, API modeling, and Razorpay payment workflows in Go and PostgreSQL.</li>
+                      <li>Transitioned into distributed multimedia services supporting Samsung TV, LG TV, Android, and Web clients.</li>
+                      <li>Built resilient RabbitMQ and Redis background job flows supporting high-availability production workloads.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SELECTED PROJECTS & CASE STUDIES
+         ==================================================================== -->
+    <section class="section" id="projects" tabindex="-1">
+      <div class="container">
+        <div class="section-header-split" data-reveal>
+          <div class="section-header">
+            <span class="section-eyebrow">04 · Selected Work</span>
+            <h2 class="section-title">Projects &amp; Case Studies</h2>
+            <p class="section-subtitle">
+              Architectural deep-dives across real-time property management, large-scale streaming pipelines, and healthcare payment systems.
+            </p>
+          </div>
+
+          <button type="button" id="toggleAllProjectsBtn" class="btn btn-subtle" aria-expanded="false">
+            <span id="toggleAllProjectsLabel">Expand All Case Studies</span>
           </button>
         </div>
+
+        <div class="projects-stack" id="projectsList">
+
+          <!-- PROJECT 1: ASI - PMS -->
+          <article class="project-card" id="project-asi-pms" data-reveal>
+            <div class="project-kicker-row">
+              <div class="project-kicker-left">
+                <span class="project-num">01</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="project-status-text is-active">Active</span>
+              </div>
+              <span class="project-duration">Feb 2026 – Present</span>
+            </div>
+
+            <h3 class="project-title">ASI - PMS <span class="project-title-sub">· Property Management System</span></h3>
+
+            <div class="project-meta-grid">
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Domain</span>
+                <span class="project-meta-value">Property Management &amp; Real-Time Systems</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Role</span>
+                <span class="project-meta-value">Senior Software Engineer (Consultant)</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Organization</span>
+                <span class="project-meta-value">Fountane (Remote)</span>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              Real-time Property Management System with end-to-end feature ownership—from helping shape requirements with product and UX to implementing React frontend views and Golang, Go-kit, GORM, PostgreSQL, and SSE backend services.
+            </p>
+
+            <p class="stack-line">
+              <span class="stack-line-label">Stack:</span>Golang · Go-kit · GORM · PostgreSQL · Redis · Server-Sent Events (SSE) · React · Cursor
+            </p>
+
+            <details class="disclosure disclosure-bordered project-case-disclosure">
+              <summary class="disclosure-summary">Read Case Study</summary>
+              <div class="disclosure-body">
+                <div class="case-study-grid">
+                  <div class="case-block">
+                    <h4 class="case-block-title">01 · Business Problem</h4>
+                    <p>
+                      Property operations teams needed instant visibility into reservation and operational changes on dashboards and calendars without manual page refreshes, alongside Do Not Rent (DNR) enforcement and centralized multi-property Super Admin governance.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">02 · System Architecture</h4>
+                    <p>
+                      Event-driven backend workflows in Golang, Go-kit, GORM, and PostgreSQL integrating API events with Server-Sent Events (SSE) delivery to connected clients, paired with API-level caching and React frontend integrations.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">03 · Technical Challenges</h4>
+                    <p>
+                      Delivering live synchronization across property operations while optimizing relational schemas, queries, and data access patterns to prevent unnecessary database load across dashboard, reservation, and calendar traffic.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">04 · Engineering Decisions</h4>
+                    <p>
+                      Paired API mutations with event-driven SSE delivery for real-time client updates, structured REST services with Go-kit and GORM, added API-level caching for hot reads, and used Cursor for accelerated Golang + React implementation.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">05 · Execution &amp; Key Deliverables</h4>
+                    <ul class="detail-list">
+                      <li>Delivered features end-to-end—helping shape requirements and building both React frontend UI and Golang/Go-kit/PostgreSQL backend APIs.</li>
+                      <li>Implemented real-time Dashboard and Calendar updates via SSE event publishing and API-level caching.</li>
+                      <li>Built Do Not Rent (DNR) guest restrictions and Super Admin multi-property access controls.</li>
+                    </ul>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">06 · Outcomes &amp; Impact</h4>
+                    <p>
+                      Eliminated manual page refreshes for live reservation visibility, reduced unnecessary database queries and improved application performance, and accelerated end-to-end feature turnaround across backend and frontend.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- PROJECT 2: RAKUTEN VIKI -->
+          <article class="project-card" id="project-rakuten-viki" data-reveal>
+            <div class="project-kicker-row">
+              <div class="project-kicker-left">
+                <span class="project-num">02</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="project-status-text">Production Scale</span>
+              </div>
+              <span class="project-duration">Nov 2021 – Dec 2025</span>
+            </div>
+
+            <h3 class="project-title">Rakuten Viki</h3>
+
+            <div class="project-meta-grid">
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Domain</span>
+                <span class="project-meta-value">Streaming &amp; Distributed Systems</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Role</span>
+                <span class="project-meta-value">Senior Software Engineer</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Organization</span>
+                <span class="project-meta-value">Gopherslab Technologies (Remote)</span>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              High-availability Go microservices, AWS Step Functions video encoding pipelines, and multi-platform playback systems handling millions of requests per day across Samsung TV, LG TV, Android, and Web platforms.
+            </p>
+
+            <p class="stack-line">
+              <span class="stack-line-label">Stack:</span>Golang · Go-kit · GORM · AWS Step Functions · AWS Lambda · RabbitMQ · Redis · Docker · Kubernetes · Datadog
+            </p>
+
+            <details class="disclosure disclosure-bordered project-case-disclosure">
+              <summary class="disclosure-summary">Read Case Study</summary>
+              <div class="disclosure-body">
+                <div class="case-study-grid">
+                  <div class="case-block">
+                    <h4 class="case-block-title">01 · Business Problem</h4>
+                    <p>
+                      Legacy Ruby on Rails and older Golang services needed modernization for performance, maintainability, and scalability while supporting multi-language playback and complex encoding workflows across millions of daily requests.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">02 · System Architecture</h4>
+                    <p>
+                      Idiomatic Go microservices built with Go-kit and GORM, asynchronous event-driven pipelines using RabbitMQ and Redis, video encoding orchestrated via AWS Step Functions and long-running Activity Workers, containerized with Docker on Kubernetes (AWS) and monitored in Datadog.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">03 · Technical Challenges</h4>
+                    <p>
+                      Maintaining high availability, fault tolerance, idempotency, consistency, and failure recovery at millions of requests per day while migrating live Ruby on Rails services and complex AWS Lambda workloads.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">04 · Engineering Decisions</h4>
+                    <p>
+                      Standardized microservice architecture on Go-kit and GORM; migrated AWS Lambda functions to long-running Activity Workers for resilient async processing; and combined RabbitMQ with Redis for reliable device-level playback execution.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">05 · Execution &amp; Key Deliverables</h4>
+                    <ul class="detail-list">
+                      <li>Migrated legacy Ruby on Rails and Go services to idiomatic Go with Go-kit and GORM.</li>
+                      <li>Re-architected video encoding pipelines using Go concurrency patterns and AWS Step Functions.</li>
+                      <li>Built REST APIs for multi-language audio and playback across Samsung TV, LG TV, Android, and Web.</li>
+                    </ul>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">06 · Outcomes &amp; Impact</h4>
+                    <p>
+                      Improved service performance, maintainability, and scalability across multimedia processing, strengthened workflow reliability under high throughput, and elevated engineering standards via testing, Datadog observability, and runbooks.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <!-- PROJECT 3: HELP NOW -->
+          <article class="project-card" id="project-help-now" data-reveal>
+            <div class="project-kicker-row">
+              <div class="project-kicker-left">
+                <span class="project-num">03</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="project-status-text">Healthcare &amp; FinTech</span>
+              </div>
+              <span class="project-duration">Feb 2021 – Sep 2021</span>
+            </div>
+
+            <h3 class="project-title">Help Now</h3>
+
+            <div class="project-meta-grid">
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Domain</span>
+                <span class="project-meta-value">Healthcare &amp; Payment Systems</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Role</span>
+                <span class="project-meta-value">Software Engineer</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Organization</span>
+                <span class="project-meta-value">Gopherslab Technologies (Remote)</span>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              Greenfield Golang backend services for doctor discovery, consultations, and prescription workflows backed by a hybrid REST/GraphQL API layer and Razorpay payment processing.
+            </p>
+
+            <p class="stack-line">
+              <span class="stack-line-label">Stack:</span>Golang · REST APIs · GraphQL · Razorpay · PostgreSQL
+            </p>
+
+            <details class="disclosure disclosure-bordered project-case-disclosure">
+              <summary class="disclosure-summary">Read Case Study</summary>
+              <div class="disclosure-body">
+                <div class="case-study-grid">
+                  <div class="case-block">
+                    <h4 class="case-block-title">01 · Business Problem</h4>
+                    <p>
+                      The platform needed dedicated backend services built from scratch to unify doctor discovery, consultation scheduling, prescription workflows, and secure online payments.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">02 · System Architecture</h4>
+                    <p>
+                      Golang backend exposing a hybrid REST and GraphQL API layer backed by PostgreSQL persistence and integrated with Razorpay for consultation and prescription payment flows.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">03 · Technical Challenges</h4>
+                    <p>
+                      Ensuring reliability, data consistency, and a smooth user experience across interconnected doctor, consultation, prescription, and payment lifecycle states.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">04 · Engineering Decisions</h4>
+                    <p>
+                      Adopted a hybrid REST and GraphQL API layer in Go to expose unified client access across clinical and payment services while preserving PostgreSQL transactional consistency.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">05 · Execution &amp; Key Deliverables</h4>
+                    <ul class="detail-list">
+                      <li>Owned end-to-end design and build of doctor and prescription services from scratch.</li>
+                      <li>Built the unified REST + GraphQL API layer and end-to-end consultation workflows.</li>
+                      <li>Integrated Razorpay for secure consultation and prescription payment processing.</li>
+                    </ul>
+                  </div>
+
+                  <div class="case-block">
+                    <h4 class="case-block-title">06 · Outcomes &amp; Impact</h4>
+                    <p>
+                      Delivered reliable end-to-end consultation, prescription, and payment workflows from initial system architecture through production implementation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+        </div>
       </div>
+    </section>
 
-      <div class="projects-accordion-list" id="projectsAccordion">
+    <!-- ====================================================================
+         ENGINEERING PRINCIPLES
+         ==================================================================== -->
+    <section class="section section-banded" id="principles" tabindex="-1">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">05 · Principles</span>
+          <h2 class="section-title">Engineering Principles</h2>
+          <p class="section-subtitle">
+            Architectural priorities guiding every service, migration, and production release.
+          </p>
+        </div>
 
-        <!-- PROJECT 1: ASI - PMS -->
-        <article class="project-tab-card" id="project-fountane" data-project="01">
-          <header class="project-tab-header" role="button" tabindex="0" aria-expanded="false" aria-controls="content-fountane">
-            <div class="tab-header-left">
-              <span class="project-index">01</span>
-              <div class="project-header-titles">
-                <h3 class="project-title">ASI - PMS</h3>
-                <span class="project-role-badge">Senior Software Engineer (Consultant)</span>
-              </div>
+        <div class="principles-grid" data-reveal>
+          <article class="principle-block">
+            <div class="principle-head">
+              <svg class="principle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/>
+                <line x1="8.6" y1="7.5" x2="15.4" y2="7.5"/><line x1="7.5" y1="8.6" x2="10.8" y2="15.4"/><line x1="16.5" y1="8.6" x2="13.2" y2="15.4"/>
+              </svg>
+              <h3 class="principle-title">Distributed Systems</h3>
             </div>
+            <p class="principle-desc">
+              Design around clear service boundaries, idempotent operations, asynchronous queues, and state machines so workflows remain predictable under failure.
+            </p>
+          </article>
 
-            <div class="tab-header-right">
-              <span class="project-timeline">Feb 2026 – Current</span>
-              <span class="project-badge status-active">Active</span>
-              <span class="project-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
+          <article class="principle-block">
+            <div class="principle-head">
+              <svg class="principle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <h3 class="principle-title">Reliability</h3>
             </div>
-          </header>
+            <p class="principle-desc">
+              Prioritize fault recovery, automated test coverage, actionable Datadog alerting, and operational runbooks so production services stay resilient.
+            </p>
+          </article>
 
-          <div class="project-tab-body" id="content-fountane">
-            <div class="project-body-inner">
-              <div class="project-meta-strip">
-                <span class="meta-item"><span class="meta-label">Role:</span> Senior Software Engineer (Consultant)</span>
-                <span class="meta-item"><span class="meta-label">Timeline:</span> Feb 2026 – Current</span>
-                <span class="meta-item"><span class="meta-label">Location:</span> Remote</span>
-                <span class="meta-item"><span class="meta-label">Core Tech:</span> Go, PostgreSQL, GORM, Redis, Server-Sent Events (SSE), Cursor</span>
-              </div>
+          <article class="principle-block">
+            <div class="principle-head">
+              <svg class="principle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              <h3 class="principle-title">Performance Engineering</h3>
+            </div>
+            <p class="principle-desc">
+              Eliminate unnecessary database round-trips through API caching, tuned PostgreSQL queries, and disciplined Go concurrency patterns.
+            </p>
+          </article>
 
-              <div class="project-bullets-container">
-                <ul class="resume-bullet-list">
-                  <li>Designed and implemented real-time updates for PMS Dashboard and Calendar views using Server-Sent Events (SSE), enabling users to see reservation and operational changes instantly without manual page refreshes.</li>
-                  <li>Designed the backend event-driven flow for real-time calendar updates, integrating API changes with event publishing and SSE-based delivery to connected clients while working within the existing system architecture.</li>
-                  <li>Collaborated closely with UX and product teams to understand client requirements, translating business needs into technically feasible solutions and providing architectural recommendations based on the existing product design.</li>
-                  <li>Worked with UX engineers to identify opportunities to improve workflows and user experience, balancing proposed changes with system constraints, scalability, and maintainability.</li>
-                  <li>Developed and enhanced PMS Dashboard functionality, building backend APIs and data flows to support operational metrics and real-time information for property users.</li>
-                  <li>Implemented API-level caching for frequently accessed data, reducing unnecessary database queries and improving API response latency and overall application performance.</li>
-                  <li>Developed scalable backend services using Go (Golang) with GORM and PostgreSQL, focusing on clean architecture, efficient data access, and maintainable APIs.</li>
-                  <li>Designed and optimized database schemas, queries, and data access patterns to support PMS workflows, role-based access, dashboard functionality, and calendar operations.</li>
-                  <li>Conducted and participated in code reviews, identifying potential issues, improving code quality, and ensuring consistency with established engineering standards and architectural practices.</li>
-                  <li>Contributed to frontend development for selected PMS features, using Cursor and existing frontend patterns to implement UI changes and integrate them with backend APIs, enabling faster end-to-end feature delivery.</li>
-                  <li>Worked closely with frontend engineers to deliver end-to-end product features, coordinating API contracts, real-time event flows, and integration requirements.</li>
-                  <li>Designed and implemented Do Not Rent (DNR) functionality to restrict flagged guests and support property-level operational controls.</li>
-                  <li>Developed Super Admin capabilities with global access controls, enabling centralized management across multiple properties.</li>
-                  <li>Leveraged AI-assisted development with Cursor across backend and frontend development to accelerate implementation, improve productivity, and reduce development turnaround time.</li>
-                </ul>
-              </div>
+          <article class="principle-block">
+            <div class="principle-head">
+              <svg class="principle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+              <h3 class="principle-title">Software Architecture</h3>
+            </div>
+            <p class="principle-desc">
+              Align technical solutions with real product and UX constraints using idiomatic Go, maintainable layers, and thorough code review standards.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EDUCATION (Compact)
+         ==================================================================== -->
+    <section class="section" id="education" tabindex="-1">
+      <div class="container">
+        <div class="education-strip" data-reveal>
+          <span class="section-eyebrow">06 · Education</span>
+          <div>
+            <h2 class="edu-degree">Bachelor's in Computer Science</h2>
+            <p class="edu-school">Lovely Professional University · Jalandhar, Punjab</p>
+          </div>
+          <span class="edu-years">2015 – 2019</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT SECTION
+         ==================================================================== -->
+    <section class="section section-banded" id="contact" tabindex="-1">
+      <div class="container">
+        <!-- Subtle 1% Bernabéu Champagne-Gold Star Divider -->
+        <div class="star-divider" aria-hidden="true" data-reveal>
+          <span class="star-divider-line"></span>
+          <svg class="star-mark" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.6 7.4H22l-6 4.4 2.3 7.4L12 16.8l-6.3 4.4L8 13.8 2 9.4h7.4L12 2z"/>
+          </svg>
+          <span class="star-divider-line"></span>
+        </div>
+
+        <div class="contact-shell" data-reveal>
+          <div>
+            <span class="section-eyebrow">07 · Contact</span>
+            <h2 class="contact-headline">
+              Have an interesting engineering problem?<br>
+              <span class="contact-headline-sub">Let's build something meaningful.</span>
+            </h2>
+            <p class="contact-lead">
+              Open to senior backend engineering, distributed systems consulting, and remote Go architecture opportunities.
+            </p>
+            <div class="contact-cta-row">
+              <a href="mailto:suryatejam98@gmail.com" class="btn btn-gold">
+                <span>Send an Email</span>
+              </a>
+              <a href="M-Surya-Teja-Resume.pdf" download="M-Surya-Teja-Resume.pdf" class="btn btn-outline">
+                <span>Download Resume</span>
+              </a>
             </div>
           </div>
-        </article>
 
-        <!-- PROJECT 2: RAKUTEN VIKI -->
-        <article class="project-tab-card" id="project-rakuten" data-project="02">
-          <header class="project-tab-header" role="button" tabindex="0" aria-expanded="true" aria-controls="content-rakuten">
-            <div class="tab-header-left">
-              <span class="project-index">02</span>
-              <div class="project-header-titles">
-                <h3 class="project-title">Rakuten Viki</h3>
-                <span class="project-role-badge">Senior Software Engineer</span>
+          <ul class="contact-channels" role="list" aria-label="Direct contact channels">
+            <li class="contact-row">
+              <div class="contact-row-main">
+                <span class="contact-row-label">Email</span>
+                <a href="mailto:suryatejam98@gmail.com" class="contact-row-link">suryatejam98@gmail.com</a>
               </div>
-            </div>
-
-            <div class="tab-header-right">
-              <span class="project-timeline">Nov 2021 – Dec 2025</span>
-              <span class="project-badge">Production Scale</span>
-              <span class="project-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-          </header>
-
-          <div class="project-tab-body" id="content-rakuten">
-            <div class="project-body-inner">
-              <div class="project-meta-strip">
-                <span class="meta-item"><span class="meta-label">Role:</span> Senior Software Engineer (Gopherslab)</span>
-                <span class="meta-item"><span class="meta-label">Timeline:</span> Nov 2021 – Dec 2025</span>
-                <span class="meta-item"><span class="meta-label">Location:</span> Remote</span>
-                <span class="meta-item"><span class="meta-label">Core Tech:</span> Golang, Go-kit, AWS Step Functions, RabbitMQ, Redis, Docker, Kubernetes, Datadog, Mux</span>
+              <div class="contact-row-actions">
+                <button type="button" class="icon-action-btn" data-copy="suryatejam98@gmail.com" aria-label="Copy email address">
+                  <span>Copy</span>
+                </button>
               </div>
+            </li>
 
-              <div class="project-bullets-container">
-                <ul class="resume-bullet-list">
-                  <li>Led end-to-end migration of legacy Ruby on Rails and Golang services to idiomatic Go, improving performance, maintainability, and operational reliability across large-scale multimedia systems.</li>
-                  <li>Re-architected high-throughput video encoding pipelines using Go concurrency patterns and enhanced AWS Step Functions workflows to support new encoding flows and accelerate feature delivery.</li>
-                  <li>Built and operated scalable Go microservices and REST APIs supporting multi-language audio and playback enhancements across Samsung TV, LG TV, Android, and Web platforms.</li>
-                  <li>Migrated legacy services to Go-kit, improving service boundaries, observability, concurrency handling, and scalability while modernizing data-access layers using GORM.</li>
-                  <li>Designed asynchronous, message-driven workflows using RabbitMQ and Redis for reliable device-level playback processing and background workloads.</li>
-                  <li>Migrated AWS Lambda functions to long-running Activity Workers, improving reliability and enabling more complex and resilient background workflows.</li>
-                  <li>Built automated playback-metrics ingestion pipelines using Mux, with analytics exported to Google Sheets for stakeholder visibility and data-driven decision-making.</li>
-                  <li>Containerized microservices using Docker and deployed them on Kubernetes running on AWS, implementing monitoring, alerting, and dashboards through Datadog.</li>
-                  <li>Designed and supported high-availability and fault-tolerant backend systems handling millions of requests per day.</li>
-                  <li>Implemented distributed-system patterns including strong consistency, idempotency, failure recovery, and resilient asynchronous processing across critical services.</li>
-                  <li>Increased unit and integration test coverage across critical services, improving regression protection and enforcing best practices in code quality and microservice design.</li>
-                  <li>Authored and maintained technical documentation, architecture diagrams, and operational runbooks to improve system understanding and operational readiness.</li>
-                  <li>Acted as a core code reviewer and technical mentor, contributing to engineering standards, design discussions, and maintainable implementation practices.</li>
-                  <li>Owned production deployments and on-call operations, troubleshooting production issues and ensuring reliability of customer-facing services.</li>
-                </ul>
+            <li class="contact-row">
+              <div class="contact-row-main">
+                <span class="contact-row-label">Phone</span>
+                <a href="tel:+918699605143" class="contact-row-link">+91-8699605143</a>
               </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 3: HELP NOW -->
-        <article class="project-tab-card" id="project-helpnow" data-project="03">
-          <header class="project-tab-header" role="button" tabindex="0" aria-expanded="true" aria-controls="content-helpnow">
-            <div class="tab-header-left">
-              <span class="project-index">03</span>
-              <div class="project-header-titles">
-                <h3 class="project-title">Help Now</h3>
-                <span class="project-role-badge">Software Engineer</span>
+              <div class="contact-row-actions">
+                <button type="button" class="icon-action-btn" data-copy="+918699605143" aria-label="Copy phone number">
+                  <span>Copy</span>
+                </button>
               </div>
-            </div>
+            </li>
 
-            <div class="tab-header-right">
-              <span class="project-timeline">Feb 2021 – Sep 2021</span>
-              <span class="project-badge">Healthcare &amp; FinTech</span>
-              <span class="project-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-          </header>
-
-          <div class="project-tab-body" id="content-helpnow">
-            <div class="project-body-inner">
-              <div class="project-meta-strip">
-                <span class="meta-item"><span class="meta-label">Role:</span> Software Engineer</span>
-                <span class="meta-item"><span class="meta-label">Timeline:</span> Feb 2021 – Sep 2021</span>
-                <span class="meta-item"><span class="meta-label">Location:</span> Remote</span>
-                <span class="meta-item"><span class="meta-label">Core Tech:</span> Golang, REST APIs, GraphQL, Razorpay, PostgreSQL</span>
+            <li class="contact-row">
+              <div class="contact-row-main">
+                <span class="contact-row-label">GitHub</span>
+                <a href="https://github.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="contact-row-link">github.com/suryateja1698</a>
               </div>
-
-              <div class="project-bullets-container">
-                <ul class="resume-bullet-list">
-                  <li>Built doctor and prescription services from scratch, owning end-to-end system design and implementation.</li>
-                  <li>Designed and implemented a hybrid API layer using REST and GraphQL, exposing unified access to doctor, prescription, and consultation services.</li>
-                  <li>Integrated Razorpay for secure payment processing, handling payment flows for consultations and prescriptions.</li>
-                  <li>Implemented end-to-end consultation and prescription workflows, ensuring reliability, data consistency, and a smooth user experience.</li>
-                </ul>
+              <div class="contact-row-actions">
+                <a href="https://github.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="icon-action-btn" aria-label="Open GitHub profile">
+                  <span>Visit ↗</span>
+                </a>
               </div>
-            </div>
-          </div>
-        </article>
+            </li>
 
-        <!-- PROJECT 4: INTERNAL HACKATHON -->
-        <article class="project-tab-card" id="project-hackathon" data-project="04">
-          <header class="project-tab-header" role="button" tabindex="0" aria-expanded="true" aria-controls="content-hackathon">
-            <div class="tab-header-left">
-              <span class="project-index">04</span>
-              <div class="project-header-titles">
-                <h3 class="project-title">Hackathon</h3>
-                <span class="project-role-badge">Software Engineer</span>
+            <li class="contact-row">
+              <div class="contact-row-main">
+                <span class="contact-row-label">GitLab</span>
+                <a href="https://gitlab.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="contact-row-link">gitlab.com/suryateja1698</a>
               </div>
-            </div>
-
-            <div class="tab-header-right">
-              <span class="project-timeline">Oct 2020 – Feb 2021</span>
-              <span class="project-badge">Internal Product</span>
-              <span class="project-chevron" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </span>
-            </div>
-          </header>
-
-          <div class="project-tab-body" id="content-hackathon">
-            <div class="project-body-inner">
-              <div class="project-meta-strip">
-                <span class="meta-item"><span class="meta-label">Role:</span> Software Engineer</span>
-                <span class="meta-item"><span class="meta-label">Timeline:</span> Oct 2020 – Feb 2021</span>
-                <span class="meta-item"><span class="meta-label">Location:</span> Remote</span>
-                <span class="meta-item"><span class="meta-label">Core Tech:</span> Golang, Gorilla Mux, GORM, PostgreSQL</span>
+              <div class="contact-row-actions">
+                <a href="https://gitlab.com/suryateja1698" target="_blank" rel="noopener noreferrer" class="icon-action-btn" aria-label="Open GitLab profile">
+                  <span>Visit ↗</span>
+                </a>
               </div>
+            </li>
 
-              <div class="project-bullets-container">
-                <ul class="resume-bullet-list">
-                  <li>Developed a monolithic backend application from scratch using Golang, building core business logic and service layers.</li>
-                  <li>Implemented REST APIs using Gorilla Mux and handled data persistence with GORM backed by PostgreSQL.</li>
-                  <li>Built and maintained admin-facing features, including dashboards, access controls, and operational workflows.</li>
-                </ul>
+            <li class="contact-row">
+              <div class="contact-row-main">
+                <span class="contact-row-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/surya-teja-marella-016b061a9/" target="_blank" rel="noopener noreferrer" class="contact-row-link">linkedin.com/in/surya-teja-marella</a>
               </div>
-            </div>
-          </div>
-        </article>
-
+              <div class="contact-row-actions">
+                <a href="https://www.linkedin.com/in/surya-teja-marella-016b061a9/" target="_blank" rel="noopener noreferrer" class="icon-action-btn" aria-label="Open LinkedIn profile">
+                  <span>Visit ↗</span>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Terminal Status Footer -->
-  <footer class="terminal-footer">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <span class="terminal-cursor">&gt;</span>
-        <span>Built with clean Vanilla HTML, CSS &amp; JavaScript</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="star-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.6 7.4H22l-6 4.4 2.3 7.4L12 16.8l-6.3 4.4L8 13.8 2 9.4h7.4L12 2z"/>
+        </svg>
+        <span>ST / ENGINEERING · M. Surya Teja</span>
       </div>
       <div class="footer-right">
-        <span>© <span id="currentYear"></span> M Surya Teja</span>
-        <button id="backToTopBtn" class="back-to-top" title="Back to top">↑ Top</button>
+        <span>© <span id="currentYear">2026</span> M. Surya Teja</span>
+        <button type="button" id="backToTopBtn" class="back-to-top">Top ↑</button>
       </div>
     </div>
   </footer>
 
-  <!-- Toast notification for copy actions -->
+  <!-- Live Toast Notification -->
   <div id="toastNotification" class="toast-popup" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
