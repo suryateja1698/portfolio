@@ -251,6 +251,55 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
+     6b. Career Timeline Scroll-Driven Progress & Node Activation
+     ======================================================================== */
+  const timelineEl = document.querySelector('.timeline');
+  if (timelineEl) {
+    const timelineItems = Array.from(timelineEl.querySelectorAll('.timeline-item'));
+
+    if (prefersReducedMotion) {
+      timelineEl.style.setProperty('--timeline-progress', '1');
+      timelineItems.forEach((item) => item.classList.add('is-reached'));
+    } else {
+      const supportsViewTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: cover)');
+      let ticking = false;
+
+      const updateTimelineProgress = () => {
+        ticking = false;
+        const rect = timelineEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const cover = (vh - rect.top) / (vh + rect.height);
+        const progress = Math.min(1, Math.max(0, (cover - 0.2) / 0.45));
+
+        if (!supportsViewTimeline) {
+          timelineEl.style.setProperty('--timeline-progress', progress.toFixed(4));
+        }
+
+        const spineStartY = rect.top + 8;
+        const spineLength = Math.max(1, rect.height - 20);
+        const lineTipY = spineStartY + progress * spineLength;
+
+        timelineItems.forEach((item) => {
+          const itemRect = item.getBoundingClientRect();
+          const nodeY = itemRect.top + 16;
+          item.classList.toggle('is-reached', lineTipY >= nodeY);
+        });
+      };
+
+      const onTimelineScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateTimelineProgress);
+        }
+      };
+
+      updateTimelineProgress();
+      window.addEventListener('scroll', onTimelineScroll, { passive: true });
+      window.addEventListener('resize', onTimelineScroll, { passive: true });
+    }
+  }
+
+  /* ========================================================================
      7. Back to Top
      ======================================================================== */
   const backToTopBtn = document.getElementById('backToTopBtn');

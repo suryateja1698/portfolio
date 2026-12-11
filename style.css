@@ -1005,24 +1005,59 @@ img, svg {
   }
 }
 
-/* Vertical spine */
+/* Vertical base track */
 .timeline::before {
   content: "";
   position: absolute;
   inset-block: 8px 12px;
   inset-inline-start: 5px;
-  width: 1px;
+  width: 1.5px;
+  background-color: var(--border-subtle);
+}
+
+/* Scroll-linked active champagne-gold line */
+.timeline::after {
+  content: "";
+  position: absolute;
+  inset-block: 8px 12px;
+  inset-inline-start: 4.5px;
+  width: 2px;
   background: linear-gradient(
     to bottom,
-    var(--gold) 0%,
-    rgba(212, 175, 101, 0.25) 45%,
-    var(--border-subtle) 100%
+    rgba(212, 175, 101, 0.35) 0%,
+    var(--gold) 82%,
+    #F0D290 100%
   );
+  transform-origin: top center;
+  transform: scaleY(var(--timeline-progress, 1));
+  will-change: transform;
 }
 
 @media (min-width: 768px) {
   .timeline::before {
     inset-inline-start: 9px;
+  }
+  .timeline::after {
+    inset-inline-start: 8.5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: cover)) {
+    @keyframes timeline-line-draw {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    .timeline::after {
+      animation: timeline-line-draw linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 65%;
+    }
   }
 }
 
@@ -1045,13 +1080,18 @@ img, svg {
 .timeline-item::before {
   content: "";
   position: absolute;
+  z-index: 1;
   inset-block-start: 11px;
   inset-inline-start: -26px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   background-color: var(--bg-primary);
-  border: 1.5px solid var(--gold-muted);
+  border: 1.5px solid var(--border-strong);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .timeline-item + .timeline-item::before {
@@ -1064,10 +1104,16 @@ img, svg {
   }
 }
 
+.timeline-item.is-reached::before {
+  border-color: var(--gold);
+  background-color: var(--bg-secondary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 101, 0.14);
+}
+
 .timeline-item.is-current::before {
   background-color: var(--gold);
   border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(212, 175, 101, 0.14);
+  box-shadow: 0 0 0 4px rgba(212, 175, 101, 0.16);
 }
 
 .timeline-top {
