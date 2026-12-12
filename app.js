@@ -123,12 +123,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
      4. Expand / Collapse All Project Case Studies
      ======================================================================== */
-  const projectsList = document.getElementById('projectsList');
+  const projectsSection = document.getElementById('projects');
   const toggleAllBtn = document.getElementById('toggleAllProjectsBtn');
   const toggleAllLabel = document.getElementById('toggleAllProjectsLabel');
 
-  if (projectsList && toggleAllBtn && toggleAllLabel) {
-    const caseDisclosures = Array.from(projectsList.querySelectorAll('.project-case-disclosure'));
+  if (projectsSection && toggleAllBtn && toggleAllLabel) {
+    const caseDisclosures = Array.from(projectsSection.querySelectorAll('.project-case-disclosure'));
 
     const syncToggleAllButton = () => {
       const anyOpen = caseDisclosures.some((details) => details.open);
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // toggle events on <details> do not bubble, so capture at the container
-    projectsList.addEventListener(
+    projectsSection.addEventListener(
       'toggle',
       (event) => {
         if (event.target instanceof HTMLDetailsElement && event.target.classList.contains('project-case-disclosure')) {

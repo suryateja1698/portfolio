@@ -1366,6 +1366,50 @@ details[open] > .disclosure-summary::before {
   gap: 24px;
 }
 
+.projects-subsection-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-block: 52px 24px;
+  padding-block-end: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.projects-subsection-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.projects-subsection-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.project-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-border);
+  padding-block-end: 1px;
+  transition: color var(--t-hover), border-color var(--t-hover);
+}
+
+.project-live-link:hover {
+  color: #E8C984;
+  border-bottom-color: #E8C984;
+}
+
 .project-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);

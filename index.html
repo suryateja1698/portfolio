@@ -529,7 +529,7 @@
             <span class="section-eyebrow">04 · Selected Work</span>
             <h2 class="section-title">Projects &amp; Case Studies</h2>
             <p class="section-subtitle">
-              Architectural deep-dives across real-time property management, large-scale streaming pipelines, and healthcare payment systems.
+              Architectural deep-dives across production client systems and independent personal builds.
             </p>
           </div>
 
@@ -804,6 +804,91 @@
             </details>
           </article>
 
+        </div>
+
+        <!-- PERSONAL PROJECTS SUBSECTION -->
+        <div class="projects-subsection-head" id="personal-projects" data-reveal>
+          <h3 class="projects-subsection-title">Personal Projects</h3>
+          <span class="projects-subsection-meta">Independent Product Builds</span>
+        </div>
+
+        <div class="projects-stack">
+          <!-- PERSONAL PROJECT 1: DAAK4U -->
+          <article class="project-card" id="project-daak4u" data-reveal>
+            <div class="project-kicker-row">
+              <div class="project-kicker-left">
+                <span class="project-num">01</span>
+                <span class="timeline-sep" aria-hidden="true">/</span>
+                <span class="project-status-text is-active">Personal Project · Live</span>
+              </div>
+              <a href="https://daak4u-web.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                <span>Visit Live App</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <h4 class="project-title">Daak4U <span class="project-title-sub">· The Digital Post Office</span></h4>
+
+            <div class="project-meta-grid">
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Domain</span>
+                <span class="project-meta-value">Ephemeral File &amp; Secret Sharing</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Storage Model</span>
+                <span class="project-meta-value">Temporary In-Memory · Zero Accounts</span>
+              </div>
+              <div class="project-meta-cell">
+                <span class="project-meta-label">Live URL</span>
+                <span class="project-meta-value">
+                  <a href="https://daak4u-web.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                    daak4u-web.onrender.com ↗
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <p class="project-overview">
+              An account-free "digital post office" web application for privately sending files, notes, and sensitive secrets across devices. Built around temporary in-memory transfers with no accounts and no permanent storage—every drop auto-expires on schedule.
+            </p>
+
+            <details class="disclosure disclosure-bordered project-case-disclosure">
+              <summary class="disclosure-summary">App Overview &amp; Capabilities</summary>
+              <div class="disclosure-body">
+                <div class="case-study-grid">
+                  <div class="case-block">
+                    <h5 class="case-block-title">01 · High-Level Concept</h5>
+                    <p>
+                      Designed for fast, frictionless cross-device and peer-to-peer handoffs without sign-ups, logins, or lingering cloud files. Senders attach files or a quick note, share a generated transfer code or secret link, and recipients pick up the package before it vanishes automatically.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h5 class="case-block-title">02 · Normal Mode (Everyday Sharing)</h5>
+                    <p>
+                      Generates an instant 8-character transfer code (with an optional 4–6 digit PIN) for sharing files (up to 24.0 MB total) and short messages. Recipients can download files and send notes back, with the entire transfer auto-deleting after 6 minutes.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h5 class="case-block-title">03 · View Once Mode (Secrets &amp; Passwords)</h5>
+                    <p>
+                      Purpose-built for sensitive credentials and secrets—protected by a mandatory 4-digit PIN and a secret link. Opens strictly one time before vanishing forever, or expires automatically in 10 minutes if left unopened.
+                    </p>
+                  </div>
+
+                  <div class="case-block">
+                    <h5 class="case-block-title">04 · Three-Step User Flow</h5>
+                    <ul class="detail-list">
+                      <li><strong>Send:</strong> Drop files or type a note, choose Normal or View Once mode, and generate a transfer code.</li>
+                      <li><strong>Share:</strong> Pass the 8-character code or link over chat or in person.</li>
+                      <li><strong>Receive:</strong> Open on the Receive page before the expiry window closes.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
         </div>
       </div>
     </section>
