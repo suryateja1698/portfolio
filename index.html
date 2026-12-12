@@ -448,7 +448,7 @@
                   <div>
                     <div class="detail-block-label">Mandate</div>
                     <p class="detail-block-text">
-                      Technical leadership and production reliability ownership for distributed Go services handling millions of daily requests on <strong>Rakuten Viki</strong>.
+                      Technical leadership and production reliability ownership for distributed Go and Ruby on Rails services handling millions of daily requests on <strong>Rakuten Viki</strong>.
                     </p>
                   </div>
                   <div>
@@ -573,7 +573,7 @@
             </p>
 
             <p class="stack-line">
-              <span class="stack-line-label">Stack:</span>Golang · Go-kit · GORM · PostgreSQL · Redis · Server-Sent Events (SSE) · React · Cursor
+              <span class="stack-line-label">Stack:</span>Golang · Go-kit · GORM · PostgreSQL · Redis · AWS S3 · Server-Sent Events (SSE) · React · Cursor
             </p>
 
             <details class="disclosure disclosure-bordered project-case-disclosure">
@@ -590,7 +590,7 @@
                   <div class="case-block">
                     <h4 class="case-block-title">02 · System Architecture</h4>
                     <p>
-                      Event-driven backend workflows in Golang, Go-kit, GORM, and PostgreSQL integrating API events with Server-Sent Events (SSE) delivery to connected clients, paired with API-level caching and React frontend integrations.
+                      Event-driven backend workflows in Golang, Go-kit, GORM, and PostgreSQL integrating API events with Server-Sent Events (SSE) delivery to connected clients, backed by AWS S3 storage, API-level caching, and React frontend integrations.
                     </p>
                   </div>
 
@@ -657,11 +657,11 @@
             </div>
 
             <p class="project-overview">
-              High-availability Go microservices, AWS Step Functions video encoding pipelines, and multi-platform playback systems handling millions of requests per day across Samsung TV, LG TV, Android, and Web platforms.
+              High-availability Go microservices, Ruby on Rails services and workers, AWS Step Functions video encoding pipelines, and multi-platform playback systems handling millions of requests per day across Samsung TV, LG TV, Android, and Web platforms.
             </p>
 
             <p class="stack-line">
-              <span class="stack-line-label">Stack:</span>Golang · Go-kit · GORM · AWS Step Functions · AWS Lambda · RabbitMQ · Redis · Docker · Kubernetes · Datadog
+              <span class="stack-line-label">Stack:</span>Golang · Ruby on Rails · Go-kit · GORM · PostgreSQL · AWS S3 · AWS Step Functions · AWS Lambda · RabbitMQ · Redis · Docker · Kubernetes · Mux · Datadog
             </p>
 
             <details class="disclosure disclosure-bordered project-case-disclosure">
@@ -671,14 +671,14 @@
                   <div class="case-block">
                     <h4 class="case-block-title">01 · Business Problem</h4>
                     <p>
-                      Legacy Ruby on Rails and older Golang services needed modernization for performance, maintainability, and scalability while supporting multi-language playback and complex encoding workflows across millions of daily requests.
+                      Legacy Ruby on Rails and older Golang services needed modernization for performance, maintainability, and scalability while supporting multi-language playback, video metrics visibility, and complex encoding workflows across millions of daily requests.
                     </p>
                   </div>
 
                   <div class="case-block">
                     <h4 class="case-block-title">02 · System Architecture</h4>
                     <p>
-                      Idiomatic Go microservices built with Go-kit and GORM, asynchronous event-driven pipelines using RabbitMQ and Redis, video encoding orchestrated via AWS Step Functions and long-running Activity Workers, containerized with Docker on Kubernetes (AWS) and monitored in Datadog.
+                      Idiomatic Go microservices built with Go-kit, GORM, and PostgreSQL alongside Ruby on Rails services and workers automating Mux video metrics into Datadog, AWS S3 storage, asynchronous RabbitMQ and Redis pipelines, AWS Step Functions with Activity Workers, and Docker on Kubernetes (AWS).
                     </p>
                   </div>
 
@@ -699,7 +699,8 @@
                   <div class="case-block">
                     <h4 class="case-block-title">05 · Execution &amp; Key Deliverables</h4>
                     <ul class="detail-list">
-                      <li>Migrated legacy Ruby on Rails and Go services to idiomatic Go with Go-kit and GORM.</li>
+                      <li>Worked across Ruby on Rails and Go services, migrating legacy services to idiomatic Go with Go-kit and GORM.</li>
+                      <li>Added Ruby on Rails background workers to automate video metrics pipelines from Mux to Datadog.</li>
                       <li>Re-architected video encoding pipelines using Go concurrency patterns and AWS Step Functions.</li>
                       <li>Built REST APIs for multi-language audio and playback across Samsung TV, LG TV, Android, and Web.</li>
                     </ul>
