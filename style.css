@@ -849,6 +849,8 @@
   .project-category {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-inline-size: 108px;
     padding: 2px 9px;
     border-radius: var(--radius-pill);
     background-color: var(--category-bg);
@@ -988,11 +990,27 @@
   }
 
   .experience-date {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6ch;
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--ink-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .experience-date .date-sep {
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .experience-date {
+      display: grid;
+      grid-template-columns: 8ch 1ch 8ch;
+      column-gap: 0.6ch;
+    }
   }
 
   .experience-item.is-current .experience-date {
