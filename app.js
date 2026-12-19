@@ -1,7 +1,7 @@
 /**
- * M. Surya Teja — Bernabéu After Dark Portfolio Interactions
- * Handles sticky header state, accessible modal drawer, scrollspy,
- * case study disclosures, clipboard copy, and reduced-motion reveals.
+ * M. Surya Teja — Minimal Engineering Portfolio Interactions
+ * Handles sticky header state, accessible swipeable mobile drawer,
+ * scrollspy, clipboard copy toast, and reduced-motion scroll reveals.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,54 +14,149 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
+     0. Theme Switcher (Classic / Stadium Noir with localStorage persistence)
+     ======================================================================== */
+  const THEME_KEY = 'portfolio-theme';
+  const themeButtons = Array.from(document.querySelectorAll('[data-theme-option]'));
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    const nextTheme = theme === 'noir' ? 'noir' : 'classic';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+
+    themeButtons.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-theme-option') === nextTheme;
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', nextTheme === 'noir' ? '#151515' : '#FAF8F5');
+    }
+
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+  };
+
+  if (themeButtons.length > 0) {
+    const initialTheme = document.documentElement.getAttribute('data-theme') === 'noir' ? 'noir' : 'classic';
+    themeButtons.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-theme-option') === initialTheme;
+      btn.setAttribute('aria-pressed', String(isSelected));
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-theme-option');
+        if (chosen !== document.documentElement.getAttribute('data-theme')) {
+          applyTheme(chosen);
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
      1. Sticky Header Scroll State
      ======================================================================== */
   const siteHeader = document.getElementById('siteHeader');
   if (siteHeader) {
     const syncHeaderState = () => {
-      siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
     };
     syncHeaderState();
     window.addEventListener('scroll', syncHeaderState, { passive: true });
   }
 
   /* ========================================================================
-     2. Mobile Navigation Drawer (Native Modal <dialog>)
+     2. Mobile Navigation Drawer (Native Modal <dialog> + Scroll-Snap)
      ======================================================================== */
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const mobileDrawerPanel = document.getElementById('mobileDrawerPanel');
+  const drawerScroller = document.getElementById('drawerScroller');
+  const drawerSheet = document.getElementById('drawerSheet');
   const mobileMenuOpen = document.getElementById('mobileMenuOpen');
   const mobileMenuClose = document.getElementById('mobileMenuClose');
 
-  if (mobileDrawer && mobileDrawerPanel && mobileMenuOpen && mobileMenuClose) {
-    const openDrawer = () => {
-      if (!mobileDrawer.open) {
-        mobileDrawer.showModal();
-        mobileMenuOpen.setAttribute('aria-expanded', 'true');
+  if (mobileDrawer && drawerScroller && drawerSheet && mobileMenuOpen && mobileMenuClose) {
+    const supportsScrollTimeline = CSS.supports('animation-timeline: scroll()');
+    const supportsScrollInitialTarget = CSS.supports('scroll-initial-target', 'nearest');
+
+    const openDrawer = async () => {
+      if (mobileDrawer.open) return;
+      mobileDrawer.showModal();
+
+      if (!supportsScrollInitialTarget) {
+        drawerScroller.scrollTo({ left: 0, behavior: 'instant' });
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        );
       }
+
+      drawerScroller.scrollTo({ left: drawerSheet.offsetWidth, behavior: 'auto' });
     };
 
     const closeDrawer = () => {
+      if (!mobileDrawer.open) return;
+      drawerScroller.scrollTo({ left: 0, behavior: 'auto' });
+    };
+
+    const onDrawerOpened = () => {
+      mobileMenuOpen.setAttribute('aria-expanded', 'true');
+    };
+
+    const onDrawerClosed = () => {
       if (mobileDrawer.open) {
         mobileDrawer.close();
       }
+      mobileMenuOpen.setAttribute('aria-expanded', 'false');
     };
+
+    // Fallback backdrop fade when scroll-driven animations are unavailable
+    if (!supportsScrollTimeline) {
+      drawerScroller.addEventListener(
+        'scroll',
+        () => {
+          const width = drawerSheet.offsetWidth || 1;
+          const ratio = Math.min(1, Math.max(0, drawerScroller.scrollLeft / width));
+          mobileDrawer.style.setProperty('--drawer-backdrop', String(ratio));
+        },
+        { passive: true }
+      );
+    }
+
+    const visibleThreshold = 1 / Math.max(1, window.innerWidth);
+    const drawerObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry) return;
+        if (entry.intersectionRatio < visibleThreshold && mobileDrawer.open) {
+          onDrawerClosed();
+        } else if (entry.intersectionRatio === 1) {
+          onDrawerOpened();
+        }
+      },
+      { root: mobileDrawer, threshold: [visibleThreshold, 1] }
+    );
+    drawerObserver.observe(drawerSheet);
 
     mobileMenuOpen.addEventListener('click', openDrawer);
     mobileMenuClose.addEventListener('click', closeDrawer);
+
+    mobileDrawer.addEventListener('click', (event) => {
+      if (!drawerSheet.contains(event.target)) {
+        closeDrawer();
+      }
+    });
+
+    mobileDrawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
 
     mobileDrawer.addEventListener('close', () => {
       mobileMenuOpen.setAttribute('aria-expanded', 'false');
     });
 
-    // Backdrop click outside the sheet dismisses the modal drawer
-    mobileDrawer.addEventListener('click', (event) => {
-      if (!mobileDrawerPanel.contains(event.target)) {
-        closeDrawer();
-      }
-    });
-
-    // Close drawer automatically after selecting a section link
     mobileDrawer.querySelectorAll('a[href^="#"]').forEach((link) => {
       link.addEventListener('click', () => {
         closeDrawer();
@@ -70,112 +165,48 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     3. Scrollspy (Accurate Active Section Tracking)
+     3. Scrollspy
      ======================================================================== */
-  const desktopLinks = Array.from(document.querySelectorAll('#desktopNavList .nav-link'));
-  const drawerLinks = Array.from(document.querySelectorAll('.drawer-nav-link'));
-  const allNavLinks = [...desktopLinks, ...drawerLinks];
+  const navLinks = Array.from(
+    document.querySelectorAll('#desktopNavList .nav-link, .drawer-nav-link')
+  );
 
   const setActiveNavTarget = (sectionId) => {
-    allNavLinks.forEach((link) => {
+    navLinks.forEach((link) => {
       const isMatch = Boolean(sectionId) && link.getAttribute('href') === `#${sectionId}`;
       link.classList.toggle('is-active', isMatch);
       link.setAttribute('aria-current', isMatch ? 'true' : 'false');
     });
   };
 
-  const trackedIds = ['hero', 'about', 'expertise', 'experience', 'projects', 'principles', 'education', 'contact'];
+  const trackedIds = ['hero', 'projects', 'experience', 'skills', 'contact'];
   const trackedSections = trackedIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  const navTargetMap = {
-    hero: '',
-    about: 'about',
-    expertise: 'expertise',
-    experience: 'experience',
-    projects: 'projects',
-    principles: 'projects',
-    education: 'projects',
-    contact: 'contact',
-  };
-
   const updateScrollspy = () => {
-    const anchorY = window.scrollY + Math.round(window.innerHeight * 0.32);
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
     if (atBottom) {
       setActiveNavTarget('contact');
       return;
     }
 
+    const anchorY = window.scrollY + Math.round(window.innerHeight * 0.3);
     let currentId = 'hero';
     for (const sec of trackedSections) {
       if (sec.offsetTop <= anchorY) {
         currentId = sec.id;
       }
     }
-    setActiveNavTarget(navTargetMap[currentId] ?? '');
+    setActiveNavTarget(currentId === 'hero' ? '' : currentId);
   };
 
   updateScrollspy();
   window.addEventListener('scroll', updateScrollspy, { passive: true });
 
   /* ========================================================================
-     4. Expand / Collapse All Project Case Studies
-     ======================================================================== */
-  const projectsSection = document.getElementById('projects');
-  const toggleAllBtn = document.getElementById('toggleAllProjectsBtn');
-  const toggleAllLabel = document.getElementById('toggleAllProjectsLabel');
-
-  if (projectsSection && toggleAllBtn && toggleAllLabel) {
-    const caseDisclosures = Array.from(projectsSection.querySelectorAll('.project-case-disclosure'));
-
-    const syncToggleAllButton = () => {
-      const anyOpen = caseDisclosures.some((details) => details.open);
-      toggleAllBtn.setAttribute('aria-expanded', String(anyOpen));
-      toggleAllLabel.textContent = anyOpen ? 'Collapse All Case Studies' : 'Expand All Case Studies';
-    };
-
-    toggleAllBtn.addEventListener('click', () => {
-      const anyOpen = caseDisclosures.some((details) => details.open);
-      const nextOpen = !anyOpen;
-      caseDisclosures.forEach((details) => {
-        details.open = nextOpen;
-      });
-      syncToggleAllButton();
-    });
-
-    // toggle events on <details> do not bubble, so capture at the container
-    projectsSection.addEventListener(
-      'toggle',
-      (event) => {
-        if (event.target instanceof HTMLDetailsElement && event.target.classList.contains('project-case-disclosure')) {
-          syncToggleAllButton();
-        }
-      },
-      { capture: true }
-    );
-
-    syncToggleAllButton();
-  }
-
-  /* ========================================================================
-     4b. Timeline -> Case Study Deep-Link & Auto-Open
-     ======================================================================== */
-  document.querySelectorAll('[data-open-case]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const targetId = link.getAttribute('data-open-case');
-      if (!targetId) return;
-      const card = document.getElementById(targetId);
-      const disclosure = card?.querySelector('.project-case-disclosure');
-      if (disclosure && !disclosure.open) {
-        disclosure.open = true;
-      }
-    });
-  });
-
-  /* ========================================================================
-     5. Clipboard Copy & Live Toast Notifications
+     4. Clipboard Copy & Toast Notification
      ======================================================================== */
   const toastEl = document.getElementById('toastNotification');
   let toastTimer = null;
@@ -187,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.classList.remove('is-visible');
-    }, 2400);
+    }, 2200);
   };
 
   document.querySelectorAll('[data-copy]').forEach((button) => {
@@ -197,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         await navigator.clipboard.writeText(value);
-        showToast(`Copied ${value} to clipboard`);
+        showToast('Email copied');
       } catch {
         const temp = document.createElement('textarea');
         temp.value = value;
@@ -208,13 +239,13 @@ document.addEventListener('DOMContentLoaded', () => {
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        showToast(`Copied ${value} to clipboard`);
+        showToast('Email copied');
       }
     });
   });
 
   /* ========================================================================
-     6. Scroll Reveal (Opt-in when prefers-reduced-motion is no-preference)
+     5. Subtle Scroll Reveal
      ======================================================================== */
   const revealTargets = Array.from(document.querySelectorAll('[data-reveal]'));
   if (revealTargets.length > 0) {
@@ -242,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
               }
             });
           },
-          { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+          { rootMargin: '0px 0px -4% 0px', threshold: 0.04 }
         );
 
         pending.forEach((el) => revealObserver.observe(el));
@@ -251,56 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     6b. Career Timeline Scroll-Driven Progress & Node Activation
-     ======================================================================== */
-  const timelineEl = document.querySelector('.timeline');
-  if (timelineEl) {
-    const timelineItems = Array.from(timelineEl.querySelectorAll('.timeline-item'));
-
-    if (prefersReducedMotion) {
-      timelineEl.style.setProperty('--timeline-progress', '1');
-      timelineItems.forEach((item) => item.classList.add('is-reached'));
-    } else {
-      const supportsViewTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: cover)');
-      let ticking = false;
-
-      const updateTimelineProgress = () => {
-        ticking = false;
-        const rect = timelineEl.getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        const cover = (vh - rect.top) / (vh + rect.height);
-        const progress = Math.min(1, Math.max(0, (cover - 0.2) / 0.45));
-
-        if (!supportsViewTimeline) {
-          timelineEl.style.setProperty('--timeline-progress', progress.toFixed(4));
-        }
-
-        const spineStartY = rect.top + 8;
-        const spineLength = Math.max(1, rect.height - 20);
-        const lineTipY = spineStartY + progress * spineLength;
-
-        timelineItems.forEach((item) => {
-          const itemRect = item.getBoundingClientRect();
-          const nodeY = itemRect.top + 16;
-          item.classList.toggle('is-reached', lineTipY >= nodeY);
-        });
-      };
-
-      const onTimelineScroll = () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateTimelineProgress);
-        }
-      };
-
-      updateTimelineProgress();
-      window.addEventListener('scroll', onTimelineScroll, { passive: true });
-      window.addEventListener('resize', onTimelineScroll, { passive: true });
-    }
-  }
-
-  /* ========================================================================
-     7. Back to Top
+     6. Back to Top
      ======================================================================== */
   const backToTopBtn = document.getElementById('backToTopBtn');
   if (backToTopBtn) {
