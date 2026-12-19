@@ -17,12 +17,75 @@ document.addEventListener('DOMContentLoaded', () => {
      0. Theme Switcher (Classic / Stadium Noir with localStorage persistence)
      ======================================================================== */
   const THEME_KEY = 'portfolio-theme';
+  const INTRO_KEY = 'portfolio-intro-seen';
   const themeButtons = Array.from(document.querySelectorAll('[data-theme-option]'));
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
+  /* ========================================================================
+     0b. Cinematic Football Pitch Split Intro (Stadium Noir · Once/Session)
+     ======================================================================== */
+  const rootEl = document.documentElement;
+  const introEl = document.getElementById('pitchIntro');
+  const skipIntroBtn = document.getElementById('skipIntroBtn');
+  let finishIntroTimer = null;
+  let failsafeIntroTimer = null;
+  let skipIntroCleanupTimer = null;
+  let introFinished = false;
+
+  const finalizeIntro = () => {
+    if (introFinished) return;
+    introFinished = true;
+    if (finishIntroTimer) clearTimeout(finishIntroTimer);
+    if (failsafeIntroTimer) clearTimeout(failsafeIntroTimer);
+    if (skipIntroCleanupTimer) clearTimeout(skipIntroCleanupTimer);
+    rootEl.classList.remove('intro-active');
+    if (introEl) {
+      introEl.classList.remove('is-skipping');
+      introEl.hidden = true;
+    }
+    document.removeEventListener('keydown', onIntroKeydown);
+  };
+
+  const skipIntro = () => {
+    if (introFinished) return;
+    if (finishIntroTimer) clearTimeout(finishIntroTimer);
+    if (introEl) {
+      introEl.classList.add('is-skipping');
+    }
+    skipIntroCleanupTimer = setTimeout(finalizeIntro, 230);
+  };
+
+  const onIntroKeydown = (event) => {
+    if (event.key === 'Escape') {
+      skipIntro();
+    }
+  };
+
+  if (rootEl.classList.contains('intro-active') && introEl) {
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+
+    introEl.hidden = false;
+    document.addEventListener('keydown', onIntroKeydown);
+
+    if (skipIntroBtn) {
+      skipIntroBtn.addEventListener('click', skipIntro);
+    }
+
+    // Normal completion at 3.5s matching CSS choreography
+    finishIntroTimer = setTimeout(finalizeIntro, 3520);
+    // Hard fail-safe guaranteeing the portfolio is never blocked
+    failsafeIntroTimer = setTimeout(finalizeIntro, 4000);
+  } else if (introEl) {
+    introEl.hidden = true;
+  }
+
   const applyTheme = (theme) => {
     const nextTheme = theme === 'noir' ? 'noir' : 'classic';
-    document.documentElement.setAttribute('data-theme', nextTheme);
+    rootEl.setAttribute('data-theme', nextTheme);
 
     themeButtons.forEach((btn) => {
       const isSelected = btn.getAttribute('data-theme-option') === nextTheme;
@@ -41,13 +104,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (themeButtons.length > 0) {
-    const initialTheme = document.documentElement.getAttribute('data-theme') === 'noir' ? 'noir' : 'classic';
+    const initialTheme = rootEl.getAttribute('data-theme') === 'noir' ? 'noir' : 'classic';
     themeButtons.forEach((btn) => {
       const isSelected = btn.getAttribute('data-theme-option') === initialTheme;
       btn.setAttribute('aria-pressed', String(isSelected));
       btn.addEventListener('click', () => {
         const chosen = btn.getAttribute('data-theme-option');
-        if (chosen !== document.documentElement.getAttribute('data-theme')) {
+        if (chosen !== rootEl.getAttribute('data-theme')) {
           applyTheme(chosen);
         }
       });
