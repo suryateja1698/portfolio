@@ -36,14 +36,6 @@
       root.setAttribute('data-theme', theme);
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', theme === 'noir' ? '#151515' : '#FAF8F5');
-
-      // Activate cinematic pitch-split intro once per session, honoring reduced motion
-      var introSeen = false;
-      try { introSeen = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch (e) {}
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!introSeen && !reduced) {
-        root.classList.add('intro-active');
-      }
     })();
   </script>
   <link rel="stylesheet" href="style.css">
@@ -56,62 +48,6 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Cinematic Football Pitch Split Intro (Once per session, both themes) -->
-  <div class="pitch-intro" id="pitchIntro" role="region" aria-label="Opening animation" hidden>
-    <svg class="pitch-defs" aria-hidden="true" focusable="false">
-      <defs>
-        <g id="pitch-markings" fill="none">
-          <!-- Outer touchlines & goal lines -->
-          <rect x="64" y="54" width="1312" height="792" stroke="var(--pitch-line)" stroke-width="2"/>
-          <!-- Prominent halfway line -->
-          <line x1="720" y1="54" x2="720" y2="846" stroke="var(--pitch-line-strong)" stroke-width="2.2"/>
-          <!-- Subtle outer center halo -->
-          <circle cx="720" cy="450" r="154" stroke="var(--pitch-line-soft)" stroke-width="1" stroke-dasharray="4 10"/>
-          <!-- Center circle & spot -->
-          <circle cx="720" cy="450" r="134" stroke="var(--pitch-line-strong)" stroke-width="2"/>
-          <circle cx="720" cy="450" r="5.5" fill="var(--pitch-spot)"/>
-          <!-- Left penalty & goal areas -->
-          <rect x="64" y="218" width="214" height="464" stroke="var(--pitch-line)" stroke-width="1.6"/>
-          <rect x="64" y="336" width="76" height="228" stroke="var(--pitch-line-soft)" stroke-width="1.4"/>
-          <circle cx="212" cy="450" r="3.5" fill="var(--pitch-spot)" fill-opacity="0.72"/>
-          <path d="M278 367.1 A106 106 0 0 1 278 532.9" stroke="var(--pitch-line)" stroke-width="1.6"/>
-          <!-- Right penalty & goal areas -->
-          <rect x="1162" y="218" width="214" height="464" stroke="var(--pitch-line)" stroke-width="1.6"/>
-          <rect x="1300" y="336" width="76" height="228" stroke="var(--pitch-line-soft)" stroke-width="1.4"/>
-          <circle cx="1228" cy="450" r="3.5" fill="var(--pitch-spot)" fill-opacity="0.72"/>
-          <path d="M1162 367.1 A106 106 0 0 0 1162 532.9" stroke="var(--pitch-line)" stroke-width="1.6"/>
-          <!-- Corner arcs -->
-          <path d="M88 54 A24 24 0 0 1 64 78" stroke="var(--pitch-line)" stroke-width="1.4"/>
-          <path d="M1352 54 A24 24 0 0 0 1376 78" stroke="var(--pitch-line)" stroke-width="1.4"/>
-          <path d="M64 822 A24 24 0 0 1 88 846" stroke="var(--pitch-line)" stroke-width="1.4"/>
-          <path d="M1376 822 A24 24 0 0 0 1352 846" stroke="var(--pitch-line)" stroke-width="1.4"/>
-        </g>
-      </defs>
-    </svg>
-
-    <div class="pitch-half pitch-half-left" aria-hidden="true">
-      <div class="pitch-stage">
-        <div class="pitch-turf"></div>
-        <svg class="pitch-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-          <use href="#pitch-markings"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="pitch-half pitch-half-right" aria-hidden="true">
-      <div class="pitch-stage">
-        <div class="pitch-turf"></div>
-        <svg class="pitch-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-          <use href="#pitch-markings"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="pitch-seam-light" aria-hidden="true"></div>
-
-    <button type="button" class="pitch-intro-skip" id="skipIntroBtn">Skip Intro</button>
-  </div>
 
   <!-- Sticky Navigation Bar -->
   <header class="site-header" id="siteHeader">
