@@ -38,7 +38,7 @@
       if (meta) meta.setAttribute('content', theme === 'noir' ? '#151515' : '#FAF8F5');
     })();
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 
   <!-- Vercel Web Analytics -->
   <script>
@@ -218,89 +218,93 @@
           <h2 class="section-title">Work &amp; Projects</h2>
         </div>
 
-        <ul class="project-list" role="list">
-          <!-- ASI – PMS -->
-          <li class="project-item" data-reveal>
-            <div class="project-row-top">
-              <h3 class="project-name">ASI – PMS</h3>
-              <span class="project-category">Professional</span>
-            </div>
-            <p class="project-summary">
-              Real-time property management system built end-to-end with React, Go, RBAC, and SSE updates.
-            </p>
-            <ul class="tag-list" role="list" aria-label="ASI – PMS technologies">
-              <li class="tag">Golang</li>
-              <li class="tag">GORM</li>
-              <li class="tag">PostgreSQL</li>
-              <li class="tag">Redis</li>
-              <li class="tag">AWS S3</li>
-              <li class="tag">RBAC</li>
-              <li class="tag">SSE</li>
-              <li class="tag">React</li>
-            </ul>
-          </li>
+        <div class="project-group" data-reveal>
+          <h3 class="project-group-title">Professional</h3>
+          <ul class="project-list" role="list">
+            <!-- ASI – PMS -->
+            <li class="project-item">
+              <div class="project-row-top">
+                <h4 class="project-name">ASI – PMS</h4>
+              </div>
+              <p class="project-summary">
+                Real-time property management system built end-to-end with React, Go, RBAC, and SSE updates.
+              </p>
+              <ul class="tag-list" role="list" aria-label="ASI – PMS technologies">
+                <li class="tag">Golang</li>
+                <li class="tag">GORM</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Redis</li>
+                <li class="tag">AWS S3</li>
+                <li class="tag">RBAC</li>
+                <li class="tag">SSE</li>
+                <li class="tag">React</li>
+              </ul>
+            </li>
 
-          <!-- Rakuten Viki -->
-          <li class="project-item" data-reveal>
-            <div class="project-row-top">
-              <h3 class="project-name">Rakuten Viki</h3>
-              <span class="project-category">Professional</span>
-            </div>
-            <p class="project-summary">
-              A Korean OTT platform serving 7–8M views per day, built with Go, Rails, and Step Functions pipelines.
-            </p>
-            <ul class="tag-list" role="list" aria-label="Rakuten Viki technologies">
-              <li class="tag">Golang</li>
-              <li class="tag">Ruby on Rails</li>
-              <li class="tag">Go-kit</li>
-              <li class="tag">GORM</li>
-              <li class="tag">PostgreSQL</li>
-              <li class="tag">AWS S3</li>
-              <li class="tag">AWS Step Functions</li>
-              <li class="tag">AWS Lambda</li>
-              <li class="tag">RabbitMQ</li>
-              <li class="tag">Redis</li>
-              <li class="tag">Docker</li>
-              <li class="tag">Kubernetes</li>
-              <li class="tag">Mux</li>
-              <li class="tag">Datadog</li>
-            </ul>
-          </li>
+            <!-- Rakuten Viki -->
+            <li class="project-item">
+              <div class="project-row-top">
+                <h4 class="project-name">Rakuten Viki</h4>
+              </div>
+              <p class="project-summary">
+                A Korean OTT platform serving 7–8M views per day, built with Go, Rails, and Step Functions pipelines.
+              </p>
+              <ul class="tag-list" role="list" aria-label="Rakuten Viki technologies">
+                <li class="tag">Golang</li>
+                <li class="tag">Ruby on Rails</li>
+                <li class="tag">Go-kit</li>
+                <li class="tag">GORM</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">AWS S3</li>
+                <li class="tag">AWS Step Functions</li>
+                <li class="tag">AWS Lambda</li>
+                <li class="tag">RabbitMQ</li>
+                <li class="tag">Redis</li>
+                <li class="tag">Docker</li>
+                <li class="tag">Kubernetes</li>
+                <li class="tag">Mux</li>
+                <li class="tag">Datadog</li>
+              </ul>
+            </li>
 
-          <!-- Help Now -->
-          <li class="project-item" data-reveal>
-            <div class="project-row-top">
-              <h3 class="project-name">Help Now</h3>
-              <span class="project-category">Professional</span>
-            </div>
-            <p class="project-summary">
-              Greenfield Go services for doctor discovery, consultations, prescriptions, and Razorpay payments.
-            </p>
-            <ul class="tag-list" role="list" aria-label="Help Now technologies">
-              <li class="tag">Golang</li>
-              <li class="tag">REST APIs</li>
-              <li class="tag">GraphQL</li>
-              <li class="tag">Razorpay</li>
-              <li class="tag">PostgreSQL</li>
-            </ul>
-          </li>
+            <!-- Help Now -->
+            <li class="project-item">
+              <div class="project-row-top">
+                <h4 class="project-name">Help Now</h4>
+              </div>
+              <p class="project-summary">
+                Greenfield Go services for doctor discovery, consultations, prescriptions, and Razorpay payments.
+              </p>
+              <ul class="tag-list" role="list" aria-label="Help Now technologies">
+                <li class="tag">Golang</li>
+                <li class="tag">REST APIs</li>
+                <li class="tag">GraphQL</li>
+                <li class="tag">Razorpay</li>
+                <li class="tag">PostgreSQL</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
 
-          <!-- Daak4U -->
-          <li class="project-item" data-reveal>
-            <div class="project-row-top">
-              <h3 class="project-name">
-                <a href="https://daak4u-web.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-external-title">
-                  <span>Daak4U</span>
-                  <span class="link-arrow" aria-hidden="true">↗</span>
-                </a>
-              </h3>
-              <span class="project-category is-personal">Personal</span>
-            </div>
-            <p class="project-summary">
-              Account-free ephemeral file and secret sharing app with auto-expiring in-memory transfers.
-            </p>
-          </li>
-        </ul>
+        <div class="project-group" data-reveal>
+          <h3 class="project-group-title">Personal</h3>
+          <ul class="project-list" role="list">
+            <!-- Daak4U -->
+            <li class="project-item">
+              <div class="project-row-top">
+                <h4 class="project-name">
+                  <a href="https://daak4u-web.onrender.com/" target="_blank" rel="noopener noreferrer" class="project-external-title">
+                    <span>Daak4U</span>
+                    <span class="link-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </h4>
+              </div>
+              <p class="project-summary">
+                Account-free ephemeral file and secret sharing app with auto-expiring in-memory transfers.
+              </p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -316,8 +320,8 @@
         <ol class="experience-list" role="list">
           <li class="experience-item is-current" data-reveal>
             <div class="experience-main">
-              <span class="experience-company">Fountane</span>
               <span class="experience-role">Senior Software Engineer</span>
+              <span class="experience-company">Fountane</span>
             </div>
             <span class="experience-date">
               <span class="date-start">Feb 2026</span>
@@ -328,8 +332,8 @@
 
           <li class="experience-item" data-reveal>
             <div class="experience-main">
-              <span class="experience-company">Gopherslab Technologies</span>
               <span class="experience-role">Senior Software Engineer</span>
+              <span class="experience-company">Gopherslab Technologies</span>
             </div>
             <span class="experience-date">
               <span class="date-start">Jan 2024</span>
@@ -340,8 +344,8 @@
 
           <li class="experience-item" data-reveal>
             <div class="experience-main">
-              <span class="experience-company">Gopherslab Technologies</span>
               <span class="experience-role">Software Engineer</span>
+              <span class="experience-company">Gopherslab Technologies</span>
             </div>
             <span class="experience-date">
               <span class="date-start">Oct 2020</span>

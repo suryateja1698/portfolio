@@ -96,6 +96,7 @@
   h1,
   h2,
   h3,
+  h4,
   p,
   ul,
   ol,
@@ -778,8 +779,38 @@
   }
 
   /* ------------------------------------------------------------------------
-     Selected Projects
+     Work & Projects (Continuous Professional / Personal Sections)
      ------------------------------------------------------------------------ */
+  .project-group + .project-group {
+    margin-block-start: 44px;
+  }
+
+  @media (min-width: 720px) {
+    .project-group + .project-group {
+      margin-block-start: 56px;
+    }
+  }
+
+  .project-group-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-block-end: 8px;
+  }
+
+  .project-group-title::after {
+    content: "";
+    flex: 1;
+    block-size: 1px;
+    background-color: var(--border);
+  }
+
   .project-list {
     display: flex;
     flex-direction: column;
@@ -792,8 +823,8 @@
   }
 
   .project-item:first-child {
-    padding-block-start: 18px;
-    border-block-start: 1px solid var(--border);
+    padding-block-start: 14px;
+    border-block-start: 0;
   }
 
   .project-item:last-child {
@@ -977,15 +1008,16 @@
     gap: 2px 12px;
   }
 
-  .experience-company {
+  .experience-role {
     font-size: 1.02rem;
     font-weight: 600;
     letter-spacing: -0.015em;
     color: var(--ink);
   }
 
-  .experience-role {
+  .experience-company {
     font-size: 0.9375rem;
+    font-weight: 400;
     color: var(--ink-secondary);
   }
 
