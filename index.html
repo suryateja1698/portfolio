@@ -38,7 +38,7 @@
       if (meta) meta.setAttribute('content', theme === 'noir' ? '#151515' : '#FAF8F5');
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=8">
 
   <!-- Vercel Web Analytics -->
   <script>
@@ -63,33 +63,39 @@
         </ul>
 
         <div class="nav-controls">
-          <div class="theme-switch" role="group" aria-label="Theme switcher">
-            <button
-              type="button"
-              class="theme-switch-btn"
-              data-theme-option="classic"
-              aria-label="Classic theme"
-              aria-pressed="true"
-              title="Classic"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="theme-switch-btn"
-              data-theme-option="noir"
-              aria-label="Stadium Noir theme"
-              aria-pressed="false"
-              title="Stadium Noir"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="theme-toggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Switch to Stadium Noir theme"
+            title="Switch to Stadium Noir"
+          >
+            <span class="theme-toggle-track" aria-hidden="true">
+              <span class="theme-toggle-thumb">
+                <span class="theme-toggle-glow" aria-hidden="true"></span>
+                <span class="theme-icon-stage" aria-hidden="true">
+                  <!-- Sun: core + contracting/expanding rays -->
+                  <svg class="theme-icon theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle class="sun-core" cx="12" cy="12" r="4"/>
+                    <g class="sun-rays">
+                      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.28 5.28l1.56 1.56M17.16 17.16l1.56 1.56M5.28 18.72l1.56-1.56M17.16 6.84l1.56-1.56"/>
+                    </g>
+                  </svg>
+                  <!-- Whisper-subtle geometric pentagon core seam (1% football soul, transient only) -->
+                  <svg class="theme-icon theme-icon-seam" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.2"/>
+                    <polygon points="12,8.4 15.4,10.9 14.1,14.9 9.9,14.9 8.6,10.9" fill="currentColor" fill-opacity="0.72" stroke="none"/>
+                  </svg>
+                  <!-- Moon: refined crescent -->
+                  <svg class="theme-icon theme-icon-moon" width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                  </svg>
+                </span>
+              </span>
+            </span>
+          </button>
 
           <a href="M-Surya-Teja-Resume.pdf" download="M-Surya-Teja-Resume.pdf" class="nav-resume-link">
             <span>Resume</span>
@@ -430,9 +436,15 @@
     </div>
   </footer>
 
+  <!-- Ephemeral stadium ambient lighting overlay (inactive at rest) -->
+  <div id="themeAmbient" class="theme-ambient" aria-hidden="true">
+    <div class="ambient-lights"></div>
+    <div class="ambient-horizon"></div>
+  </div>
+
   <!-- Live Toast Notification -->
   <div id="toastNotification" class="toast-popup" role="status" aria-live="polite"></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>

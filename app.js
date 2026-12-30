@@ -14,44 +14,97 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     0. Theme Switcher (Classic / Stadium Noir with localStorage persistence)
+     0. Theme Switcher — Seamless Day to Champions League Night Transition
      ======================================================================== */
   const THEME_KEY = 'portfolio-theme';
-  const themeButtons = Array.from(document.querySelectorAll('[data-theme-option]'));
+  const rootEl = document.documentElement;
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeAmbient = document.getElementById('themeAmbient');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  let switchCleanupTimer = null;
+  let morphCleanupTimer = null;
+  let ambientCleanupTimer = null;
 
-  const applyTheme = (theme) => {
-    const nextTheme = theme === 'noir' ? 'noir' : 'classic';
-    document.documentElement.setAttribute('data-theme', nextTheme);
+  const syncThemeMeta = (theme) => {
+    const isNoir = theme === 'noir';
+    rootEl.setAttribute('data-theme', isNoir ? 'noir' : 'classic');
 
-    themeButtons.forEach((btn) => {
-      const isSelected = btn.getAttribute('data-theme-option') === nextTheme;
-      btn.setAttribute('aria-pressed', String(isSelected));
-    });
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute('aria-checked', String(isNoir));
+      const nextLabel = isNoir ? 'Switch to Classic theme' : 'Switch to Stadium Noir theme';
+      themeToggleBtn.setAttribute('aria-label', nextLabel);
+      themeToggleBtn.setAttribute('title', isNoir ? 'Switch to Classic' : 'Switch to Stadium Noir');
+    }
 
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', nextTheme === 'noir' ? '#151515' : '#FAF8F5');
+      themeColorMeta.setAttribute('content', isNoir ? '#151515' : '#FAF8F5');
     }
 
     try {
-      localStorage.setItem(THEME_KEY, nextTheme);
+      localStorage.setItem(THEME_KEY, isNoir ? 'noir' : 'classic');
     } catch {
       // Ignore storage errors in restricted browsing modes
     }
   };
 
-  if (themeButtons.length > 0) {
-    const initialTheme = document.documentElement.getAttribute('data-theme') === 'noir' ? 'noir' : 'classic';
-    themeButtons.forEach((btn) => {
-      const isSelected = btn.getAttribute('data-theme-option') === initialTheme;
-      btn.setAttribute('aria-pressed', String(isSelected));
-      btn.addEventListener('click', () => {
-        const chosen = btn.getAttribute('data-theme-option');
-        if (chosen !== document.documentElement.getAttribute('data-theme')) {
-          applyTheme(chosen);
-        }
-      });
+  const switchTheme = () => {
+    const current = rootEl.getAttribute('data-theme') === 'noir' ? 'noir' : 'classic';
+    const next = current === 'noir' ? 'classic' : 'noir';
+    const direction = next === 'noir' ? 'to-noir' : 'to-classic';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (switchCleanupTimer) clearTimeout(switchCleanupTimer);
+    if (morphCleanupTimer) clearTimeout(morphCleanupTimer);
+    if (ambientCleanupTimer) clearTimeout(ambientCleanupTimer);
+
+    if (reduced) {
+      rootEl.classList.remove('is-theme-switching');
+      if (themeToggleBtn) themeToggleBtn.removeAttribute('data-morph');
+      if (themeAmbient) themeAmbient.removeAttribute('data-ambient');
+      syncThemeMeta(next);
+      return;
+    }
+
+    // Arm coordinated transition across all surfaces, typography & borders
+    rootEl.classList.add('is-theme-switching');
+
+    // Restart toggle icon morph cleanly (handles rapid consecutive clicks)
+    if (themeToggleBtn) {
+      themeToggleBtn.removeAttribute('data-morph');
+      void themeToggleBtn.offsetWidth;
+      themeToggleBtn.setAttribute('data-morph', direction);
+    }
+
+    // Restart ephemeral ambient stadium lighting overlay
+    if (themeAmbient) {
+      themeAmbient.removeAttribute('data-ambient');
+      void themeAmbient.offsetWidth;
+      themeAmbient.setAttribute('data-ambient', direction);
+    }
+
+    // Force style flush so initial transition values commit before data-theme flips
+    void rootEl.offsetHeight;
+    requestAnimationFrame(() => {
+      syncThemeMeta(next);
     });
+
+    morphCleanupTimer = setTimeout(() => {
+      if (themeToggleBtn) themeToggleBtn.removeAttribute('data-morph');
+    }, 760);
+
+    switchCleanupTimer = setTimeout(() => {
+      rootEl.classList.remove('is-theme-switching');
+    }, 1060);
+
+    ambientCleanupTimer = setTimeout(() => {
+      if (themeAmbient) themeAmbient.removeAttribute('data-ambient');
+    }, 1300);
+  };
+
+  if (themeToggleBtn) {
+    const initialTheme = rootEl.getAttribute('data-theme') === 'noir' ? 'noir' : 'classic';
+    syncThemeMeta(initialTheme);
+    themeToggleBtn.addEventListener('click', switchTheme);
   }
 
   /* ========================================================================
